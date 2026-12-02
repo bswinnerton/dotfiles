@@ -29,12 +29,35 @@ nix run home-manager/release-26.11 -- switch -b before-nix --flake ~/.dotfiles#x
 
 A fresh Nix may need `--extra-experimental-features 'nix-command flakes'` on
 that first command. A file already in the way is renamed with a `.before-nix`
-suffix rather than overwritten, which is also how the old installer's symlinks
-are replaced. `~/.gitconfig` and `~/.config/fish/config.fish` are not managed;
-delete the old `~/.gitconfig` symlink so that `~/.config/git/config` applies.
+suffix rather than overwritten. `~/.gitconfig` and `~/.config/fish/config.fish`
+are not managed.
 
 Nothing changes your login shell. Select fish with `chsh` once it is in
 `/etc/shells` (nix-darwin adds it on macOS).
+
+### Moving a machine off the old installer
+
+The old installer linked files and whole directories in `$HOME` into this
+checkout. A switch stops at the first directory link, such as `~/.config/fish`,
+so on a machine that used it, remove those links first:
+
+```sh
+nix build --no-link github:bswinnerton/dotfiles#darwinConfigurations.studio.system
+git -C ~/.dotfiles pull
+~/.dotfiles/script/migrate --dry-run
+~/.dotfiles/script/migrate
+```
+
+Then switch as above. The build comes first because it is the slow part, and
+from the pull until the switch finishes a new terminal starts without its
+configuration. On Linux, build
+`.#homeConfigurations.x86_64-linux.activationPackage` instead.
+
+`script/migrate` copies what only the old `~/.gitconfig` held (name, email,
+signing) to `~/.config/git/config.local`, and records each link it removes so
+that `script/migrate --undo` can put them back. What the old checkout ignored
+stays behind in `~/.dotfiles` and can be deleted once the new setup works:
+`vim/vim.symlink` (plugins and undo history) and `git/gitconfig.symlink`.
 
 ## Day to day
 
@@ -134,14 +157,13 @@ machine should not get belongs behind `isWork` here.
 
 ```sh
 nix flake check
+script/test-migrate
 ```
 
-This builds the complete Linux home, including every pinned plugin. The macOS
-configuration can be evaluated anywhere, but only a Mac can build or apply it:
-
-```sh
-nix eval --raw .#darwinConfigurations.studio.system.drvPath
-```
+The first builds the complete Linux home, including every pinned plugin. Only a
+Mac can build the macOS configuration, so `.github/workflows/check.yml` runs
+both on Linux and on a Mac, builds the Mac's system there, and applies the home
+to the runner's user.
 
 ## Thanks
 

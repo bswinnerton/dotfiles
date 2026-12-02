@@ -1,0 +1,91 @@
+#!/bin/sh
+# Retire the links the old installer left in $HOME, so that the first switch
+# can put its own files there. Run once per machine, before that switch.
+#
+#   script/migrate            remove the links, noting where each pointed
+#   script/migrate --dry-run  show what would happen
+#   script/migrate --undo     put the links back
+#
+# The old checkout is assumed to be ~/.dotfiles; set DOTFILES_OLD if not.
+set -eu
+
+old=${DOTFILES_OLD:-$HOME/.dotfiles}
+state=${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/old-links
+repo=$(cd "$(dirname "$0")/.." && pwd)
+git_local=$HOME/.config/git/config.local
+tab=$(printf '\t')
+
+# The old installer linked ~/.<name> for each <name>.symlink, and a few
+# directories under ~/.config.
+old_links() {
+  for path in "$HOME"/.[!.]* "$HOME"/.config/*; do
+    [ -L "$path" ] || continue
+    target=$(readlink "$path")
+    case $target in
+      "$old"/*) printf '%s\t%s\n' "$path" "$target" ;;
+    esac
+  done
+}
+
+# ~/.gitconfig was a link to a file holding both the shared settings and this
+# machine's own (identity, signing). Keep the latter in the file that
+# ~/.config/git/config includes.
+carry_git_settings() {
+  [ -L "$HOME/.gitconfig" ] && [ -f "$HOME/.gitconfig" ] && [ ! -e "$git_local" ] || return 0
+  git config --file "$HOME/.gitconfig" --name-only --list | sort -u | while read -r key; do
+    # core.excludesfile named ~/.gitignore, one of the links being removed.
+    [ "$key" != core.excludesfile ] || continue
+    git config --file "$repo/home/git/config" --get-all "$key" >/dev/null && continue
+    echo "copy   git $key to $git_local"
+    [ -z "$dry_run" ] || continue
+    mkdir -p "$(dirname "$git_local")"
+    git config --file "$HOME/.gitconfig" --get-all "$key" | while read -r value; do
+      git config --file "$git_local" --add "$key" "$value"
+    done
+  done
+}
+
+remove() {
+  links=$(old_links)
+  if [ -z "$links" ]; then
+    echo "No links into $old; nothing to do."
+    return
+  fi
+  carry_git_settings
+  [ -n "$dry_run" ] || mkdir -p "$(dirname "$state")"
+  printf '%s\n' "$links" | while IFS=$tab read -r path target; do
+    echo "remove $path -> $target"
+    [ -z "$dry_run" ] || continue
+    printf '%s\t%s\n' "$path" "$target" >> "$state"
+    rm "$path"
+  done
+  [ -n "$dry_run" ] || echo "Recorded in $state; --undo puts them back."
+}
+
+undo() {
+  if [ ! -f "$state" ]; then
+    echo "Nothing recorded in $state." >&2
+    exit 1
+  fi
+  while IFS=$tab read -r path target; do
+    if [ "$(readlink "$path" 2>/dev/null)" = "$target" ]; then
+      continue
+    fi
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      echo "move   $path to $path.after-nix"
+      mv "$path" "$path.after-nix"
+    fi
+    echo "link   $path -> $target"
+    ln -s "$target" "$path"
+    [ -e "$path" ] || echo "       its target is missing; check out the old branch in $old"
+  done < "$state"
+  rm "$state"
+}
+
+dry_run=
+case ${1:-} in
+  "") remove ;;
+  --dry-run) dry_run=1; remove ;;
+  --undo) undo ;;
+  *) echo "usage: script/migrate [--dry-run | --undo]" >&2; exit 2 ;;
+esac
