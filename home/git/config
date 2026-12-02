@@ -15,7 +15,7 @@
 [mergetool]
   prompt = false
 [push]
-  default = upstream
+  default = simple
 [sendemail]
   confirm = auto
   smtpServer = smtp.gmail.com
