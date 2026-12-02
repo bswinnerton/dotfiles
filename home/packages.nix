@@ -1,12 +1,10 @@
 # Command-line tools, the same versions on macOS and Linux.
-{ lib, pkgs, isWork, ... }:
+{ lib, pkgs, ... }:
 {
   home.packages =
     with pkgs;
     [
-      ansible
       bat
-      bgpq3
       fnm
       fzf
       gist
@@ -36,9 +34,5 @@
       (writeShellScriptBin "timeout" ''exec ${coreutils}/bin/timeout "$@"'')
       iproute2mac
       reattach-to-user-namespace
-    ]
-    ++ lib.optionals (!isWork) [
-      gh
-      imagemagick
     ];
 }

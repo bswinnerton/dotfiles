@@ -9,7 +9,6 @@
     ./tmux
     ./shell
     ./bin
-    ./agents.nix
     ./darwin
   ];
 

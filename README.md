@@ -76,10 +76,12 @@ effect after a switch, and a program cannot write to its own managed file.
 ```
 flake.nix            inputs, and one entry per machine
 hosts/studio.nix     what is true of one machine only
-darwin/              the Mac itself: Homebrew apps, macOS defaults
-home/                everything under $HOME, one directory per topic
+darwin/              base, the Mac itself: Homebrew, macOS defaults
+home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
   fish/ git/ neovim/ tmux/ shell/ bin/ darwin/
+personal/            layer for my own machines only
+work/                layer for work machines only
 ```
 
 Each topic is a `default.nix` saying where its files go, next to the files
@@ -96,16 +98,17 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
   that nixpkgs does not package are pinned there by commit. The spell file is
   read-only, so add words to `home/neovim/config/spell/en.utf-8.add`.
 - **tmux** plugins are pinned the same way and appended to `~/.tmux.conf`.
-- **macOS-only** files (Hammerspoon, Ghostty, backgrounds, a Tampermonkey
-  userscript, fonts) live in `home/darwin` and do nothing on Linux.
+- **macOS-only** files (Hammerspoon, Ghostty, backgrounds, fonts) live in
+  `home/darwin` and do nothing on Linux.
 
 ## Packages and apps
 
 Command-line tools come from nixpkgs (`home/packages.nix`) at the same versions
 on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
-(`darwin/homebrew.nix`): apps, App Store apps, services run by `brew services`,
-and a few tools nixpkgs lacks or cannot currently build. nix-darwin installs
-Homebrew itself and runs it on every switch.
+(`darwin/homebrew.nix`, and `personal/darwin.nix` for the personal layer): apps,
+App Store apps, services run by `brew services`, and a few tools nixpkgs lacks
+or cannot currently build. nix-darwin installs Homebrew itself and runs it on
+every switch.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves
 undeclared Homebrew packages alone. Setting it to `"uninstall"` makes every
@@ -116,11 +119,22 @@ The fonts repository is private, so it is cloned by an activation step rather
 than pinned as an input. It is skipped until Git has GitHub credentials
 (`gh auth login && gh auth setup-git`).
 
-## Work overlay interface
+## Layers
 
-Layers are arguments and modules, not a second copy of the files. `isWork`
-(default `false`) drops the personal apps, services, and agent setup, and adds
-the legacy Stripe login snippet. A separate private flake builds on this one:
+`home/` and `darwin/` are the base that every machine gets. A layer is a module
+a machine adds on top:
+
+- **personal** (`personal/`): Neptune tooling (`drac-proxy`, `vnc-to-virsh`,
+  `macgen`, the iDRAC userscript, Ansible, bgpq3), `spoof-mac`, agent
+  configuration, and on a Mac the personal apps, App Store apps, and services
+  in `personal/darwin.nix`.
+- **work** (`work/`): the Stripe login snippet for fish.
+
+`hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half
+of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
+lists neither gets the base alone.
+
+A work machine is built by a separate private flake on top of this one:
 
 ```nix
 {
@@ -129,8 +143,7 @@ the legacy Stripe login snippet. A separate private flake builds on this one:
   outputs = { dotfiles, ... }: {
     homeConfigurations.devbox = dotfiles.lib.mkHome {
       system = "x86_64-linux";
-      isWork = true;
-      modules = [ ./work.nix ];
+      modules = [ dotfiles.homeModules.work ./work.nix ];
     };
   };
 }
@@ -148,10 +161,10 @@ and switch off any file of the base by its path under `$HOME`:
 ```
 
 `~/.config/git/config` ends by including `~/.config/git/config.local`, which is
-where identity and signing settings belong. `dotfiles.lib.mkDarwin` takes the
-same `isWork`, plus `modules` (nix-darwin) and `homeModules` (home-manager).
-Packages cannot be removed from a list by a later module, so anything a work
-machine should not get belongs behind `isWork` here.
+where identity and signing settings belong. `dotfiles.lib.mkDarwin` takes
+`modules` (nix-darwin) and `homeModules` (home-manager) the same way. Packages
+cannot be removed from a list by a later module, so anything a work machine
+should not get belongs in the personal layer.
 
 ## Tests
 

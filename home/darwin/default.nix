@@ -10,11 +10,7 @@
       (linkFiles "Pictures/backgrounds" ./backgrounds)
     ];
 
-    xdg.configFile = lib.mkMerge [
-      (linkFiles "ghostty" ./ghostty)
-      # Import this userscript into the browser by hand.
-      (linkFiles "tampermonkey" ./tampermonkey)
-    ];
+    xdg.configFile = linkFiles "ghostty" ./ghostty;
 
     # The fonts repository is private, so it cannot be a flake input without
     # giving Nix credentials. Clone it when Git can, and skip quietly until then

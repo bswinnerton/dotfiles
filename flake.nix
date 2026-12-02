@@ -21,18 +21,18 @@
 
       # Linux: home-manager on its own. It manages $HOME and nothing else.
       mkHome =
-        { system, username ? "brooks", homeDirectory ? "/home/${username}", isWork ? false, modules ? [ ] }:
+        { system, username ? "brooks", homeDirectory ? "/home/${username}", modules ? [ ] }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs { inherit system config; };
-          extraSpecialArgs = { inherit isWork linkFiles; };
+          extraSpecialArgs = { inherit linkFiles; };
           modules = [ ./home { home = { inherit username homeDirectory; }; } ] ++ modules;
         };
 
       # macOS: nix-darwin for the system, with the same home-manager modules inside it.
       mkDarwin =
-        { system ? "aarch64-darwin", username ? "brooks", isWork ? false, modules ? [ ], homeModules ? [ ] }:
+        { system ? "aarch64-darwin", username ? "brooks", modules ? [ ], homeModules ? [ ] }:
         nix-darwin.lib.darwinSystem {
-          specialArgs = { inherit username isWork; };
+          specialArgs = { inherit username; };
           modules = [
             ./darwin
             home-manager.darwinModules.home-manager
@@ -44,7 +44,7 @@
                 useUserPackages = true;
                 # Move a file that is already in the way aside instead of failing.
                 backupFileExtension = "before-nix";
-                extraSpecialArgs = { inherit isWork linkFiles; };
+                extraSpecialArgs = { inherit linkFiles; };
                 users.${username}.imports = [ ./home ] ++ homeModules;
               };
             }
@@ -55,11 +55,19 @@
       # A private overlay flake builds its machines with these; see the README.
       lib = { inherit mkHome mkDarwin; };
 
+      # Layers on top of the base in ./home and ./darwin. A machine lists the
+      # ones it wants; the Mac half of the personal layer brings its home half.
+      homeModules = {
+        personal = ./personal;
+        work = ./work;
+      };
+      darwinModules.personal = ./personal/darwin.nix;
+
       # darwin-rebuild switch --flake .#studio
       darwinConfigurations.studio = mkDarwin { modules = [ ./hosts/studio.nix ]; };
 
       # home-manager switch --flake .#x86_64-linux
-      homeConfigurations = lib.genAttrs linux (system: mkHome { inherit system; });
+      homeConfigurations = lib.genAttrs linux (system: mkHome { inherit system; modules = [ ./personal ]; });
 
       # `nix flake check` builds the whole Linux home.
       checks = lib.genAttrs linux (system: {
