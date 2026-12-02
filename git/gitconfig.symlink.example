@@ -17,8 +17,6 @@
   prompt = false
 [push]
   default = upstream
-[commit]
-  gpgsign = true
 [sendemail]
   confirm = auto
   smtpServer = smtp.gmail.com
