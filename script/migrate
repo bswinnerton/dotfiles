@@ -10,6 +10,7 @@
 set -eu
 
 old=${DOTFILES_OLD:-$HOME/.dotfiles}
+old=${old%/}
 state=${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/old-links
 repo=$(cd "$(dirname "$0")/.." && pwd)
 git_local=$HOME/.config/git/config.local
@@ -32,17 +33,22 @@ old_links() {
 # ~/.config/git/config includes.
 carry_git_settings() {
   [ -L "$HOME/.gitconfig" ] && [ -f "$HOME/.gitconfig" ] && [ ! -e "$git_local" ] || return 0
-  git config --file "$HOME/.gitconfig" --name-only --list | sort -u | while read -r key; do
+  # Assigned first so that a missing or failing git stops the script here,
+  # before any link is removed.
+  keys=$(git config --file "$HOME/.gitconfig" --name-only --list)
+  [ -n "$dry_run" ] || rm -f "$git_local.new"
+  printf '%s\n' "$keys" | sort -u | while read -r key; do
     # core.excludesfile named ~/.gitignore, one of the links being removed.
-    [ "$key" != core.excludesfile ] || continue
+    [ -n "$key" ] && [ "$key" != core.excludesfile ] || continue
     git config --file "$repo/home/git/config" --get-all "$key" >/dev/null && continue
     echo "copy   git $key to $git_local"
     [ -z "$dry_run" ] || continue
     mkdir -p "$(dirname "$git_local")"
     git config --file "$HOME/.gitconfig" --get-all "$key" | while read -r value; do
-      git config --file "$git_local" --add "$key" "$value"
+      git config --file "$git_local.new" --add "$key" "$value"
     done
   done
+  [ -n "$dry_run" ] || [ ! -f "$git_local.new" ] || mv "$git_local.new" "$git_local"
 }
 
 remove() {
@@ -62,18 +68,28 @@ remove() {
   [ -n "$dry_run" ] || echo "Recorded in $state; --undo puts them back."
 }
 
+# True when something other than the recorded link now sits at the path.
+occupied() {
+  [ "$(readlink "$1" 2>/dev/null)" != "$2" ] && { [ -e "$1" ] || [ -L "$1" ]; }
+}
+
 undo() {
   if [ ! -f "$state" ]; then
     echo "Nothing recorded in $state." >&2
     exit 1
   fi
   while IFS=$tab read -r path target; do
-    if [ "$(readlink "$path" 2>/dev/null)" = "$target" ]; then
-      continue
+    if occupied "$path" "$target" && { [ -e "$path.after-nix" ] || [ -L "$path.after-nix" ]; }; then
+      echo "$path.after-nix is in the way of moving $path aside; remove it and run this again." >&2
+      exit 1
     fi
-    if [ -e "$path" ] || [ -L "$path" ]; then
+  done < "$state"
+  while IFS=$tab read -r path target; do
+    if occupied "$path" "$target"; then
       echo "move   $path to $path.after-nix"
       mv "$path" "$path.after-nix"
+    elif [ -L "$path" ]; then
+      continue
     fi
     echo "link   $path -> $target"
     ln -s "$target" "$path"

@@ -39,19 +39,21 @@ Nothing changes your login shell. Select fish with `chsh` once it is in
 
 The old installer linked files and whole directories in `$HOME` into this
 checkout. A switch stops at the first directory link, such as `~/.config/fish`,
-so on a machine that used it, remove those links first:
+so on a machine that used it, install Nix and then remove those links first:
 
 ```sh
-nix build --no-link github:bswinnerton/dotfiles#darwinConfigurations.studio.system
+nix --extra-experimental-features 'nix-command flakes' build --no-link \
+  github:bswinnerton/dotfiles#darwinConfigurations.studio.system
 git -C ~/.dotfiles pull
 ~/.dotfiles/script/migrate --dry-run
 ~/.dotfiles/script/migrate
 ```
 
-Then switch as above. The build comes first because it is the slow part, and
-from the pull until the switch finishes a new terminal starts without its
+Then switch as above. The build takes `main` from GitHub, the same commit the
+pull then brings to `~/.dotfiles`. It comes first because it is the slow part,
+and from the pull until the switch finishes a new terminal starts without its
 configuration. On Linux, build
-`.#homeConfigurations.x86_64-linux.activationPackage` instead.
+`#homeConfigurations.x86_64-linux.activationPackage` instead.
 
 `script/migrate` copies what only the old `~/.gitconfig` held (name, email,
 signing) to `~/.config/git/config.local`, and records each link it removes so
@@ -82,6 +84,7 @@ home/                base, everything under $HOME, one directory per topic
   fish/ git/ neovim/ tmux/ shell/ bin/ darwin/
 personal/            layer for my own machines only
 work/                layer for work machines only
+script/migrate       one-time move off the old installer
 ```
 
 Each topic is a `default.nix` saying where its files go, next to the files
