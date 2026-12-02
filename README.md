@@ -68,8 +68,7 @@ and worktrees) with `git config dotfiles.promptDirty false`, or globally with
 the informative prompt.
 
 macOS-only files are ignored on Linux: Hammerspoon, Ghostty, the Brewfile,
-Tampermonkey, LaunchBar, backgrounds, and tools using macOS services. LaunchBar
-files live in `~/Library/Application Support/LaunchBar`, backgrounds in
+Tampermonkey, backgrounds, and tools using macOS services. Backgrounds live in
 `~/Pictures/backgrounds`, and the userscript in `~/.config/tampermonkey` (import
 it into the browser manually).
 
@@ -77,10 +76,9 @@ it into the browser manually).
 reapply without prompts. Config changes to the Brewfiles, terminfo definitions,
 or the Vim plugin list also trigger their installers. The plugin installer runs
 vim-plug's `:PlugInstall` headlessly, so a new machine needs no manual step. Git submodules have been replaced by HTTPS
-clones: TPM and tmux-resurrect in `~/.tmux/plugins`, fonts in
-`~/.local/share/dotfiles-fonts` (copied into `~/Library/Fonts`), and the GitHub
-LaunchBar action under LaunchBar's Actions directory. The three former
-submodules retain their original pinned revisions. Existing clones are kept.
+clones: TPM and tmux-resurrect in `~/.tmux/plugins`, and fonts in
+`~/.local/share/dotfiles-fonts` (copied into `~/Library/Fonts`). They retain
+their original pinned revisions. Existing clones are kept.
 The fonts repository is private, so its step runs on every apply and skips
 quietly until Git has GitHub credentials (`gh auth login && gh auth setup-git`).
 
@@ -159,8 +157,8 @@ These are final target names, not source filenames:
 | Portable tools | `bin/asn`, `bin/curl-headers`, `bin/extract`, `bin/gcurl`, `bin/headers`, `bin/macgen`, `bin/print-colors`, `bin/uuidgen`, `bin/webhook-server`, `bin/webserver`, `bin/with_date` |
 | macOS tools | `bin/copy-as-rtf`, `bin/drac-proxy`, `bin/gitio`, `bin/lock-screen`, `bin/mosh`, `bin/spoof-mac`, `bin/vnc-to-virsh` |
 | Common installers | `50-shell.sh`, `60-tmux.sh`, `63-vim-plugins.sh`, `70-rust.sh`, `71-go.sh`, `72-agents.sh` |
-| macOS installers | `10-homebrew.sh`, `20-brew-bundle.sh`, `30-git.sh`, `40-osx.sh`, `41-zed.sh`, `61-fonts.sh`, `62-launchbar.sh` |
-| macOS configuration | `.hammerspoon`, `.config/ghostty`, `.config/homebrew` (or only `.config/homebrew/Brewfile.personal`), `.config/tampermonkey`, `Library/Application Support/LaunchBar`, `Pictures/backgrounds` |
+| macOS installers | `10-homebrew.sh`, `20-brew-bundle.sh`, `30-git.sh`, `40-osx.sh`, `41-zed.sh`, `61-fonts.sh` |
+| macOS configuration | `.hammerspoon`, `.config/ghostty`, `.config/homebrew` (or only `.config/homebrew/Brewfile.personal`), `.config/tampermonkey`, `Pictures/backgrounds` |
 
 The installer names above are how `chezmoi managed` identifies scripts for
 ignore rules; scripts run during apply and do not leave those files in `$HOME`.

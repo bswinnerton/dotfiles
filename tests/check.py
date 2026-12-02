@@ -12,10 +12,10 @@ CHEZMOI = shutil.which('chezmoi') or str(Path.home() / '.local/bin/chezmoi')
 FISH = shutil.which('fish')
 MAC_TARGETS = [
     '.hammerspoon', '.config/ghostty', '.config/homebrew',
-    '.config/tampermonkey', 'Library', 'Pictures',
+    '.config/tampermonkey', 'Pictures',
     'bin/drac-proxy', 'bin/spoof-mac', 'bin/mosh', 'bin/lock-screen',
     '10-homebrew.sh', '20-brew-bundle.sh', '40-osx.sh', '41-zed.sh',
-    '61-fonts.sh', '62-launchbar.sh',
+    '61-fonts.sh',
 ]
 EXCLUDED = [
     'bin/ngrok', 'bin/macgen', '.config/fish/functions/worktree.fish',

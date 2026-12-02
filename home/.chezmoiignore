@@ -3,7 +3,6 @@
 .config/ghostty
 .config/homebrew
 .config/tampermonkey
-Library
 Pictures
 .config/fish/conf.d/09-homebrew-path.fish
 bin/copy-as-rtf
@@ -19,7 +18,6 @@ bin/vnc-to-virsh
 40-osx.sh
 41-zed.sh
 61-fonts.sh
-62-launchbar.sh
 {{ end }}
 {{ range (get . "work_exclude" | default (list)) }}
 {{ . }}
