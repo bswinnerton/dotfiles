@@ -11,8 +11,4 @@ if set -q SSH_CONNECTION; or begin; command -q ioreg; and ioreg -n Root -d1 2>/d
     set -gx OP_BIOMETRIC_UNLOCK_ENABLED false
 end
 
-if test (uname) = Darwin; and type -q zed
-    set -gx EDITOR zed
-else
-    set -gx EDITOR vim
-end
+set -gx EDITOR vim

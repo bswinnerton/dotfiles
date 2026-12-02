@@ -79,7 +79,6 @@ augroup END
 "-------------------------------------------------------------------------------
 
 silent! colorscheme tokyonight-storm
-"let base16colorspace=256
 "set background=dark
 
 " Showcase comments in italics
@@ -153,12 +152,6 @@ if has('nvim')
   endfunction
 
   autocmd! User FzfStatusLine call <SID>fzf_statusline()
-
-  " base16 colorscheme overrides
-  "hi ColorColumn guibg=#2c323d
-  "hi CursorColumn guibg=#2f3b44
-  "hi CursorLine guibg=#2f3b44
-  "hi CursorLineNr cterm=bold
 endif
 
 

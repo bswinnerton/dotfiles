@@ -1,4 +1,4 @@
-{ lib, pkgs, linkFiles, ... }:
+{ lib, pkgs, ... }:
 let
   smooth-scroll = pkgs.tmuxPlugins.mkTmuxPlugin {
     pluginName = "smooth-scroll";
@@ -19,8 +19,6 @@ in
 
   # tmux.conf stays a plain file. The plugins TPM used to clone are appended
   # to it as pinned paths, so there is nothing to install from inside tmux.
-  home.file = lib.mkMerge [
-    { ".tmux.conf".text = builtins.readFile ./tmux.conf + lib.concatMapStrings (p: "run-shell ${p.rtp}\n") plugins; }
-    (linkFiles ".tmuxinator" ./tmuxinator)
-  ];
+  home.file.".tmux.conf".text =
+    builtins.readFile ./tmux.conf + lib.concatMapStrings (p: "run-shell ${p.rtp}\n") plugins;
 }

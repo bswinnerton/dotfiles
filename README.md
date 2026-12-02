@@ -97,7 +97,7 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
   it is mounted at `~/.config/env/shell.env`. `~/.env` is only exported after
   `set -U dotfiles_load_env 1`.
 - **neovim** plugins are listed in `home/neovim/default.nix` and pinned by
-  `flake.lock`; there is no plugin manager and no `:PlugInstall`. Five plugins
+  `flake.lock`; there is no plugin manager and no `:PlugInstall`. Three plugins
   that nixpkgs does not package are pinned there by commit. The spell file is
   read-only, so add words to `home/neovim/config/spell/en.utf-8.add`.
 - **tmux** plugins are pinned the same way and appended to `~/.tmux.conf`.
@@ -128,9 +128,9 @@ than pinned as an input. It is skipped until Git has GitHub credentials
 a machine adds on top:
 
 - **personal** (`personal/`): Neptune tooling (`drac-proxy`, `vnc-to-virsh`,
-  `macgen`, the iDRAC userscript, Ansible, bgpq3), `spoof-mac`, agent
-  configuration, and on a Mac the personal apps, App Store apps, and services
-  in `personal/darwin.nix`.
+  `macgen`, the iDRAC userscript, Ansible, bgpq3), agent configuration, and on
+  a Mac the personal apps, App Store apps, and services in
+  `personal/darwin.nix`.
 - **work** (`work/`): the Stripe login snippet for fish.
 
 `hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half

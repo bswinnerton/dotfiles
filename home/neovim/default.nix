@@ -64,13 +64,10 @@ in
       vim-gutentags
 
       # Themes
-      base16-vim
       tokyonight-nvim
-      (fromGitHub "bswinnerton" "vim-base16-lightline" "c3913317a6a6953ef6411cc87d37afb0d4993e70" "sha256-LRdX8FYkYCSP7znf27Mtb8oi7hVczb+2ZQWFXrwmWe4=")
 
       # Testing
       vim-test
-      (fromGitHub "bswinnerton" "vim-test-github" "a87975b2c938445221bd9eda59e4d44526cd9e63" "sha256-Rv3D1PEfcT6Pl+GLrKd6UDwhPPC8olqQOqiPdNnnXew=")
 
       # Display hex colors
       (fromGitHub "chrisbra" "Colorizer" "f5d69c0dea9f36e2eb025c7d86cc62b5a0d8af62" "sha256-2dBFBr8enmMv681gpL8HJtl57kk7v6W9QXfw36teWDY=")
