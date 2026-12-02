@@ -73,8 +73,8 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
   that nixpkgs does not package are pinned there by commit. The spell file is
   read-only, so add words to `home/neovim/config/spell/en.utf-8.add`.
 - **tmux** plugins are pinned the same way and appended to `~/.tmux.conf`.
-- **macOS-only** files (Hammerspoon, Ghostty, LaunchBar, backgrounds, a
-  Tampermonkey userscript, fonts) live in `home/darwin` and do nothing on Linux.
+- **macOS-only** files (Hammerspoon, Ghostty, backgrounds, a Tampermonkey
+  userscript, fonts) live in `home/darwin` and do nothing on Linux.
 
 ## Packages and apps
 
