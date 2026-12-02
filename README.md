@@ -157,13 +157,14 @@ machine should not get belongs behind `isWork` here.
 
 ```sh
 nix flake check
-script/test-migrate
 ```
 
-The first builds the complete Linux home, including every pinned plugin. Only a
-Mac can build the macOS configuration, so `.github/workflows/check.yml` runs
-both on Linux and on a Mac, builds the Mac's system there, and applies the home
-to the runner's user.
+This builds the complete Linux home, including every pinned plugin. The macOS
+configuration can be evaluated anywhere, but only a Mac can build or apply it:
+
+```sh
+nix eval --raw .#darwinConfigurations.studio.system.drvPath
+```
 
 ## Thanks
 
