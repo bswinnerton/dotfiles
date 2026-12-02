@@ -6,6 +6,14 @@ for prefix in /opt/homebrew /usr/local; do
 done
 export HOMEBREW_NO_AUTO_UPDATE=1
 brew bundle --file="$HOME/.config/homebrew/Brewfile" --no-upgrade
+{{ if not (get . "is_work" | default false) -}}
+# Apps and personal services. A hand-installed app that differs from its cask
+# cannot be adopted, and the App Store may be signed out; report those entries
+# instead of failing the whole apply.
+brew bundle --file="$HOME/.config/homebrew/Brewfile.personal" --no-upgrade ||
+  echo "brew bundle: some personal entries failed; rerun with --file=$HOME/.config/homebrew/Brewfile.personal" >&2
+# {{ include "dot_config/homebrew/Brewfile.personal" | sha256sum }}
+{{ end -}}
 # Brewfile changes also trigger this installer.
 # {{ include "dot_config/homebrew/Brewfile" | sha256sum }}
 {{ end -}}

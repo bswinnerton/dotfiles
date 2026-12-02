@@ -48,6 +48,8 @@ def check_mode(root, work):
     assert not any(t in managed for t in MAC_TARGETS)
     assert 'bin/ngrok' not in managed and 'bin/zeus' not in managed
     assert 'README.md' not in managed and 'tests' not in managed
+    assert '.config/fish/conf.d/37-shell-op-env.fish' in managed
+    assert '63-vim-plugins.sh' in managed
     for target in EXCLUDED[1:]:
         assert (target in managed) == (not work), target
     cm('apply', '--dry-run', data=linux)
@@ -55,14 +57,24 @@ def check_mode(root, work):
     gitconfig = cm('cat', str(home / '.gitconfig'), data=linux)
     assert gitconfig.endswith('[include]\n  path = ~/.config/git/config.local\n')
     assert 'editor = nvim' in gitconfig
+    assert 'gpgsign' not in gitconfig
     assert 'root: ' + json.dumps(str(SOURCE)) in cm('cat', str(home / '.tmuxinator/personal.yml'), data=linux)
 
     # Darwin is template-only: no brew, defaults, clones, or downloads execute.
     darwin = {'chezmoi': {'os': 'darwin'}}
     mac_managed = set(cm('managed', data=darwin).splitlines())
     assert all(t in mac_managed for t in MAC_TARGETS)
+    assert '.config/homebrew/Brewfile.personal' in mac_managed
     cm('apply', '--dry-run', data=darwin)
-    for script in SOURCE.glob('home/run_onchange_*.tmpl'):
+    # Apps and personal services install on personal Macs only.
+    bundle = cm('execute-template', '--file',
+                str(SOURCE / 'home/run_onchange_after_20-brew-bundle.sh.tmpl'), data=darwin)
+    assert 'homebrew/Brewfile" --no-upgrade' in bundle
+    assert ('Brewfile.personal' in bundle) == (not work)
+    for brewfile in SOURCE.glob('home/dot_config/homebrew/Brewfile*'):
+        for line in brewfile.read_text().splitlines():
+            assert not line or line.startswith(('#', "brew '", "cask '", "mas '")), line
+    for script in SOURCE.glob('home/run_*.tmpl'):
         rendered = cm('execute-template', '--file', str(script), data=darwin)
         subprocess.run(['sh', '-n'], input=rendered, text=True, check=True)
         rendered = cm('execute-template', '--file', str(script), data=linux)

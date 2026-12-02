@@ -28,8 +28,8 @@ chezmoi apply
 Until the conversion merges, select the branch with
 `chezmoi init --apply --branch chezmoi bswinnerton/dotfiles`.
 
-On macOS, the first apply installs Homebrew (if needed), runs the Brewfile,
-and applies the existing macOS and Zed preferences. Homebrew bootstrap uses
+On macOS, the first apply installs Homebrew (if needed), runs the Brewfiles,
+installs the Vim plugins, and applies the existing macOS and Zed preferences. Homebrew bootstrap uses
 `NONINTERACTIVE=1`; prepare its required permissions first if it is not already
 installed. No installer prompts for a password or changes your login shell.
 On Linux, install fish with your package manager, then select it as your
@@ -54,7 +54,9 @@ Fish loads `~/.config/fish/conf.d/*.fish` automatically. Numeric prefixes keep
 theme/key bindings first, PATH setup before environment/prompt settings, and
 local executable paths last. Put private settings in `conf.d/zz-local.fish`;
 `examples/private-env.fish.example` shows the previous private-settings pattern.
-The base does not export `~/.env` by default. To retain that behavior explicitly,
+`conf.d/37-shell-op-env.fish` exports the 1Password "shell" Environment when it
+is mounted at `~/.config/env/shell.env`, which is the preferred home for
+secrets. The base does not export `~/.env` by default. To retain that behavior explicitly,
 run `set -U dotfiles_load_env 1` in fish; disable it with
 `set -U dotfiles_load_env 0`. Use directory-scoped environment tooling for
 project credentials instead of opting in globally.
@@ -72,12 +74,37 @@ files live in `~/Library/Application Support/LaunchBar`, backgrounds in
 it into the browser manually).
 
 `run_onchange_` scripts replace setup scripts; they are OS-gated and safe to
-reapply without prompts. Config changes to the Brewfile or terminfo definitions
-also trigger their installers. Git submodules have been replaced by HTTPS
+reapply without prompts. Config changes to the Brewfiles, terminfo definitions,
+or the Vim plugin list also trigger their installers. The plugin installer runs
+vim-plug's `:PlugInstall` headlessly, so a new machine needs no manual step. Git submodules have been replaced by HTTPS
 clones: TPM and tmux-resurrect in `~/.tmux/plugins`, fonts in
 `~/.local/share/dotfiles-fonts` (copied into `~/Library/Fonts`), and the GitHub
 LaunchBar action under LaunchBar's Actions directory. The three former
 submodules retain their original pinned revisions. Existing clones are kept.
+The fonts repository is private, so its step runs on every apply and skips
+quietly until Git has GitHub credentials (`gh auth login && gh auth setup-git`).
+
+## Packages and apps
+
+Homebrew packages are split into two layers under `~/.config/homebrew`:
+
+- `Brewfile` is the base: command-line tools wanted on every Mac.
+- `Brewfile.personal` adds apps (casks), Mac App Store apps, and personal
+  services. It is applied only when `is_work` is false.
+
+`brew bundle` adopts an app already in `/Applications` when it matches its
+cask. An entry that cannot be installed (a mismatched hand-installed app, or
+the App Store being signed out) is reported without failing the apply.
+
+Nothing removes a package that is installed but not declared. To list that
+drift, and optionally remove it after a prompt:
+
+```sh
+cat ~/.config/homebrew/Brewfile* | brew bundle cleanup --file=-
+```
+
+When something is worth keeping, add it with `chezmoi edit` to the Brewfile
+for its layer and apply.
 
 ## Work overlay interface
 
@@ -128,12 +155,12 @@ These are final target names, not source filenames:
 | Fish functions/completion | `.config/fish/functions/worktree.fish`, `.config/fish/completions/worktree.fish`, `.config/fish/functions/ssh.fish`, `.config/fish/functions/setenv.fish`, `.config/fish/functions/fzf_key_bindings.fish` |
 | Fish theme/key bindings | `.config/fish/conf.d/01-fish_frozen_key_bindings.fish`, `.config/fish/conf.d/02-fish_frozen_theme.fish` |
 | Fish paths | `.config/fish/conf.d/09-homebrew-path.fish`, `.config/fish/conf.d/10-fzf-path.fish`, `.config/fish/conf.d/11-go-path.fish`, `.config/fish/conf.d/13-shell-path.fish`, `.config/fish/conf.d/90-local-path.fish` |
-| Fish environment/prompt | `.config/fish/conf.d/30-fish-prompt.fish`, `.config/fish/conf.d/31-fzf-fzf.fish`, `.config/fish/conf.d/32-node-node.fish`, `.config/fish/conf.d/33-python-pyenv.fish`, `.config/fish/conf.d/34-ruby-rbenv.fish`, `.config/fish/conf.d/35-rust-cargo.fish`, `.config/fish/conf.d/36-shell-aliases.fish`, `.config/fish/conf.d/37-shell-env.fish`, `.config/fish/conf.d/38-shell-secrets.fish`, `.config/fish/conf.d/39-shell-stripe.fish` |
+| Fish environment/prompt | `.config/fish/conf.d/30-fish-prompt.fish`, `.config/fish/conf.d/31-fzf-fzf.fish`, `.config/fish/conf.d/32-node-node.fish`, `.config/fish/conf.d/33-python-pyenv.fish`, `.config/fish/conf.d/34-ruby-rbenv.fish`, `.config/fish/conf.d/35-rust-cargo.fish`, `.config/fish/conf.d/36-shell-aliases.fish`, `.config/fish/conf.d/37-shell-env.fish`, `.config/fish/conf.d/37-shell-op-env.fish`, `.config/fish/conf.d/38-shell-secrets.fish`, `.config/fish/conf.d/39-shell-stripe.fish` |
 | Portable tools | `bin/asn`, `bin/curl-headers`, `bin/extract`, `bin/gcurl`, `bin/headers`, `bin/macgen`, `bin/print-colors`, `bin/uuidgen`, `bin/webhook-server`, `bin/webserver`, `bin/with_date` |
 | macOS tools | `bin/copy-as-rtf`, `bin/drac-proxy`, `bin/gitio`, `bin/lock-screen`, `bin/mosh`, `bin/spoof-mac`, `bin/vnc-to-virsh` |
-| Common installers | `50-shell.sh`, `60-tmux.sh`, `70-rust.sh`, `71-go.sh`, `72-agents.sh` |
+| Common installers | `50-shell.sh`, `60-tmux.sh`, `63-vim-plugins.sh`, `70-rust.sh`, `71-go.sh`, `72-agents.sh` |
 | macOS installers | `10-homebrew.sh`, `20-brew-bundle.sh`, `30-git.sh`, `40-osx.sh`, `41-zed.sh`, `61-fonts.sh`, `62-launchbar.sh` |
-| macOS configuration | `.hammerspoon`, `.config/ghostty`, `.config/homebrew`, `.config/tampermonkey`, `Library/Application Support/LaunchBar`, `Pictures/backgrounds` |
+| macOS configuration | `.hammerspoon`, `.config/ghostty`, `.config/homebrew` (or only `.config/homebrew/Brewfile.personal`), `.config/tampermonkey`, `Library/Application Support/LaunchBar`, `Pictures/backgrounds` |
 
 The installer names above are how `chezmoi managed` identifies scripts for
 ignore rules; scripts run during apply and do not leave those files in `$HOME`.
@@ -154,8 +181,9 @@ isolate HOME, XDG directories, destination, config, cache, and persistent state.
 They check Linux personal and work target lists, dry runs, default data,
 exclusions, the Git include, migration from old symlinks, repeated file applies,
 relative Neovim links, fish startup, dotenv opt-in, and prompt behavior. Darwin
-personal/work coverage renders templates and checks installer shell syntax;
-it does not execute Homebrew, downloads, agent installers, or macOS defaults.
+personal/work coverage renders templates, checks installer shell syntax, and
+checks that only personal machines apply `Brewfile.personal`; it does not
+execute Homebrew, downloads, agent installers, or macOS defaults.
 An actual macOS apply and app smoke check still need laptop validation.
 
 ## Thanks

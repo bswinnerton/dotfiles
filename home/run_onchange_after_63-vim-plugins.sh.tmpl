@@ -1,0 +1,36 @@
+{{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") -}}
+#!/bin/sh
+set -eu
+# Install the plugins listed in ~/.vim/plugin/plugins.vim with vim-plug, so a
+# new machine does not need a manual :PlugInstall. A machine that cannot reach
+# GitHub keeps whatever it already has.
+for prefix in /opt/homebrew /usr/local; do
+  if [ -x "$prefix/bin/brew" ]; then PATH="$prefix/bin:$PATH"; export PATH; break; fi
+done
+
+# Load only vim-plug and the plugin list: the full configuration calls into
+# plugins that are not installed yet.
+if command -v nvim >/dev/null 2>&1; then
+  set -- nvim --headless -u NONE
+elif command -v vim >/dev/null 2>&1; then
+  set -- vim -es -N -u NONE -i NONE
+else
+  exit 0
+fi
+set -- "$@" "+source $HOME/.vim/autoload/plug.vim" "+source $HOME/.vim/plugin/plugins.vim" \
+  '+PlugInstall --sync' +qall
+
+# Without a UI, vim-plug sometimes leaves one job unstarted and then waits
+# forever (always on a first run with Neovim 0.10). A rerun only has that one
+# plugin left, so bound each attempt and try again.
+if command -v timeout >/dev/null 2>&1; then
+  for attempt in 1 2 3; do
+    if timeout 60 "$@" </dev/null >/dev/null 2>&1; then exit 0; fi
+  done
+elif "$@" </dev/null >/dev/null 2>&1; then
+  exit 0
+fi
+echo "vim: plugin install incomplete; run :PlugInstall" >&2
+# Changes to the plugin list also trigger this installer.
+# {{ include "dot_vim/plugin/plugins.vim" | sha256sum }}
+{{ end -}}

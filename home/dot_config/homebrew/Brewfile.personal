@@ -1,0 +1,38 @@
+# Applied on personal Macs only: `is_work = true` skips this file.
+#
+# This is the inventory of what a fresh Mac needed by hand beyond the base
+# Brewfile. `brew bundle` adopts an app that is already in /Applications when
+# it matches the cask.
+
+brew 'gh'
+brew 'go'
+brew 'imagemagick'
+brew 'libvirt'
+brew 'mas'
+brew 'postgresql@18'
+brew 'redis'
+brew 'tailscale'
+
+cask '1password'
+cask '1password-cli'
+cask 'chatgpt'
+cask 'claude'
+cask 'cleanshot'
+cask 'docker-desktop'
+cask 'firefox'
+cask 'google-chrome'
+cask 'hammerspoon'
+cask 'handy'
+cask 'istat-menus'
+cask 'raycast'
+cask 'rectangle'
+cask 'slack'
+cask 'spotify'
+cask 'zoom'
+
+# Mac App Store; requires being signed in to the App Store.
+mas '1Password for Safari', id: 1569813296
+mas 'Keynote', id: 361285480
+mas 'Numbers', id: 361304891
+mas 'Pages', id: 361309726
+mas 'Things', id: 904280696

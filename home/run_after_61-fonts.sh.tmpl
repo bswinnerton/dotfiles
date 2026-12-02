@@ -1,0 +1,19 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+# The fonts repository is private, so a new machine cannot clone it until Git
+# has GitHub credentials (`gh auth login && gh auth setup-git`). This runs on
+# every apply and never prompts, so the fonts arrive on the first apply after
+# that without failing the ones before it.
+fonts="$HOME/.local/share/dotfiles-fonts"
+if [ ! -d "$fonts" ]; then
+  mkdir -p "$HOME/.local/share"
+  if ! GIT_TERMINAL_PROMPT=0 git clone --quiet --no-checkout https://github.com/bswinnerton/dotfiles-fonts.git "$fonts" 2>/dev/null; then
+    echo "fonts: skipped, cannot clone bswinnerton/dotfiles-fonts without GitHub credentials" >&2
+    exit 0
+  fi
+  git -C "$fonts" checkout --quiet --detach 4b19680612cbee9aa26be7af2824c5285c6060a8
+fi
+mkdir -p "$HOME/Library/Fonts"
+find "$fonts" -type f \( -name '*.otf' -o -name '*.ttf' \) -exec cp -f {} "$HOME/Library/Fonts/" \;
+{{ end -}}
