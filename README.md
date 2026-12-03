@@ -43,9 +43,8 @@ sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
 sudo mv /etc/shells /etc/shells.before-nix-darwin
 ```
 
-Nothing changes your login shell. On macOS, select the fish that Nix installs
-with `chsh -s /run/current-system/sw/bin/fish`; nix-darwin lists it in
-`/etc/shells`.
+On macOS the switch makes the fish that Nix installs your login shell. On Linux
+nothing changes it.
 
 ### Moving a machine off the old installer
 
