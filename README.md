@@ -120,7 +120,7 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
 Command-line tools come from nixpkgs (`home/packages.nix`) at the same versions
 on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
 (`darwin/homebrew.nix`, and `personal/darwin.nix` for the personal layer): apps,
-App Store apps, services run by `brew services`, and ruby-build, which nixpkgs lacks.
+App Store apps, and ruby-build, which nixpkgs lacks.
 nix-darwin installs Homebrew itself and runs it on every switch.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves
@@ -149,7 +149,7 @@ lists neither gets the base alone.
 
 On a personal Mac, PostgreSQL and Redis are Nix services. They start at login,
 accept connections from that machine only, with no password, and keep their
-data under `~/.local/share`.
+data under `~/.local/share`. Tailscale is a Nix service too, started at boot.
 
 A work machine is built by a separate private flake on top of this one:
 

@@ -37,9 +37,10 @@ in
     /usr/bin/sudo -u ${username} /bin/mkdir -p ${data}/redis
   '';
 
-  homebrew = {
-    brews = [ "tailscale" ];
+  # Keeps its sign-in in /Library/Tailscale, where Homebrew's copy kept it too.
+  services.tailscale.enable = true;
 
+  homebrew = {
     casks = [
       "1password"
       "1password-cli"
