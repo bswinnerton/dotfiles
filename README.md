@@ -112,7 +112,7 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
   that nixpkgs does not package are pinned there by commit. The spell file is
   read-only, so add words to `home/neovim/config/spell/en.utf-8.add`.
 - **tmux** plugins are pinned the same way and appended to `~/.tmux.conf`.
-- **macOS-only** files (Hammerspoon, Ghostty, backgrounds, fonts) live in
+- **macOS-only** files (Hammerspoon, Ghostty, backgrounds) live in
   `home/darwin` and do nothing on Linux.
 
 ## Packages and apps
@@ -127,10 +127,6 @@ nix-darwin installs Homebrew itself and runs it on every switch.
 undeclared Homebrew packages alone. Setting it to `"uninstall"` makes every
 switch remove them. Do that only once nothing, the login shell in particular,
 still depends on a Homebrew copy.
-
-The fonts repository is private, so it is cloned by an activation step rather
-than pinned as an input. It is skipped until Git has GitHub credentials
-(`gh auth login && gh auth setup-git`).
 
 ## Layers
 
