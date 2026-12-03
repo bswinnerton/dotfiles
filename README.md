@@ -92,7 +92,7 @@ hosts/studio.nix     what is true of one machine only
 darwin/              base, the Mac itself: Homebrew, macOS defaults
 home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
-  fish/ git/ neovim/ tmux/ shell/ bin/ darwin/
+  fish/ git/ neovim/ tmux/ bin/ darwin/
 personal/            layer for my own machines only
 work/                layer for work machines only
 script/migrate       one-time move off the old installer
@@ -120,7 +120,7 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
 Command-line tools come from nixpkgs (`home/packages.nix`) at the same versions
 on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
 (`darwin/homebrew.nix`, and `personal/darwin.nix` for the personal layer): apps,
-App Store apps, services run by `brew services`, and a few tools nixpkgs lacks.
+App Store apps, services run by `brew services`, and ruby-build, which nixpkgs lacks.
 nix-darwin installs Homebrew itself and runs it on every switch.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves

@@ -7,7 +7,6 @@
       bat
       fnm
       fzf
-      gist
       git
       gnupg
       gnutar
@@ -23,7 +22,6 @@
       ripgrep
       rsync
       rustup
-      universal-ctags
       wget
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [ coreutils ]
@@ -35,6 +33,5 @@
       iproute2mac
       # Fails to build on Linux in nixpkgs 26.11.
       kcat
-      reattach-to-user-namespace
     ];
 }

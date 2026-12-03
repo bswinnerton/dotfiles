@@ -20,7 +20,6 @@ in
       lightline-vim
       nerdtree
       vim-gitgutter
-      vim-multiple-cursors
       vim-surround
       vim-rooter
       fzf-vim
@@ -37,7 +36,6 @@ in
       vim-endwise
       vim-rails
       vim-json
-      vim-coffee-script
       vim-javascript
       vim-jsx-pretty
       vim-prettier
@@ -60,9 +58,6 @@ in
       vim-rhubarb
       vim-fugitive
 
-      # ctags
-      vim-gutentags
-
       # Themes
       tokyonight-nvim
 
@@ -71,10 +66,6 @@ in
 
       # Display hex colors
       (fromGitHub "chrisbra" "Colorizer" "f5d69c0dea9f36e2eb025c7d86cc62b5a0d8af62" "sha256-2dBFBr8enmMv681gpL8HJtl57kk7v6W9QXfw36teWDY=")
-
-      # Gist
-      webapi-vim
-      vim-gist
 
       # Completion, and the coc extensions nixpkgs packages
       coc-nvim
