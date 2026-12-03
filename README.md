@@ -43,8 +43,9 @@ sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
 sudo mv /etc/shells /etc/shells.before-nix-darwin
 ```
 
-Nothing changes your login shell. Select fish with `chsh` once it is in
-`/etc/shells` (nix-darwin adds it on macOS).
+Nothing changes your login shell. On macOS, select the fish that Nix installs
+with `chsh -s /run/current-system/sw/bin/fish`; nix-darwin lists it in
+`/etc/shells`.
 
 ### Moving a machine off the old installer
 
@@ -126,8 +127,7 @@ nix-darwin installs Homebrew itself and runs it on every switch.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves
 undeclared Homebrew packages alone. Setting it to `"uninstall"` makes every
-switch remove them. Do that only once nothing, the login shell in particular,
-still depends on a Homebrew copy.
+switch remove them. Do that only once nothing still depends on a Homebrew copy.
 
 ## Layers
 
