@@ -126,8 +126,7 @@ nix-darwin installs Homebrew itself and runs it on every switch.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves
 undeclared Homebrew packages alone. Setting it to `"uninstall"` makes every
-switch remove them. Do that only once nothing, the login shell in particular,
-still depends on a Homebrew copy.
+switch remove them. Do that only once nothing still depends on a Homebrew copy.
 
 The fonts repository is private, so it is cloned by an activation step rather
 than pinned as an input. It is skipped until Git has GitHub credentials
