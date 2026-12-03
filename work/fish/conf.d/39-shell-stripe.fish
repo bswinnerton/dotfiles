@@ -2,6 +2,8 @@ if not status is-interactive
   return
 end
 
+alias obj "~/stripe/lamflam/scripts/objects/obj"
+
 if status --is-login; and status --is-interactive; and test -e $HOME/.stripeproxy; and test -f $HOME/stripe/space-commander/bin/sc-env-activate.fish
     # Add the stripe tools paths
     set PATH $HOME/stripe/space-commander/bin $PATH

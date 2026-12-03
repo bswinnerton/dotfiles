@@ -9,14 +9,19 @@ if test (uname) = Darwin
 else
   alias ls "ls --color=auto -pF"
 end
-alias mux "tmuxinator"
-alias obj "~/stripe/lamflam/scripts/objects/obj"
 alias redraw "stty sane; clear"
+# Fetch the dotfiles, apply them, and start from a clean terminal.
 function reload
-  redraw
+  git -C ~/.dotfiles pull --ff-only; or return
+  if test (uname) = Darwin
+    sudo darwin-rebuild switch --flake ~/.dotfiles; or return
+  else
+    home-manager switch --flake ~/.dotfiles#(uname -m)-linux; or return
+  end
   for file in ~/.config/fish/conf.d/*.fish
     source $file
   end
   test -f ~/.config/fish/config.fish; and source ~/.config/fish/config.fish
+  redraw
 end
 alias vim "nvim"
