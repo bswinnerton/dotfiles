@@ -15,7 +15,5 @@
     enable = true;
 
     brews = [ "goenv" "jenv" "rbenv" "ruby-build" ];
-
-    casks = [ "ngrok" ];
   };
 }
