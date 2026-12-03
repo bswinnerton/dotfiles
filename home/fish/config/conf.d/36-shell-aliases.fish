@@ -23,4 +23,3 @@ function reload
 end
 alias tmux "tmux -2"
 alias vim "nvim"
-alias webhook-proxy "ngrok http 4567 --hostname bswinnerton.ngrok.io"

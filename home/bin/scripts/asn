@@ -1,3 +1,0 @@
-#!/bin/bash
-
-whois -h whois.cymru.com " -v AS$1"
