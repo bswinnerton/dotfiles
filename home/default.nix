@@ -4,6 +4,7 @@
   imports = [
     ./packages.nix
     ./fish
+    ./ghostty
     ./git
     ./neovim
     ./tmux

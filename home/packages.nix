@@ -5,23 +5,14 @@
     with pkgs;
     [
       fnm
-      fzf
       gh
       git
       gnupg
       gnutar
-      go
-      grpcurl
       htop
-      ipcalc
-      iperf3
       jq
-      mosh
-      mtr
-      nmap
       ripgrep
       rsync
-      rustup
       wget
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [ coreutils ]
@@ -30,8 +21,5 @@
       # stays the macOS one. `timeout` has no macOS equivalent to shadow.
       coreutils-prefixed
       (writeShellScriptBin "timeout" ''exec ${coreutils}/bin/timeout "$@"'')
-      iproute2mac
-      # Fails to build on Linux in nixpkgs 26.11.
-      kcat
     ];
 }

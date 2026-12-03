@@ -22,7 +22,6 @@ in
       vim-gitgutter
       vim-surround
       vim-rooter
-      fzf-vim
 
       # Tmux integration
       vimux

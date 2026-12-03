@@ -9,7 +9,5 @@
       }
       (linkFiles "Pictures/backgrounds" ./backgrounds)
     ];
-
-    xdg.configFile = linkFiles "ghostty" ./ghostty;
   };
 }

@@ -146,12 +146,6 @@ if has('nvim')
 
   " Fix vim-tmux-navigator <C-h> https://git.io/vS5QH
   nmap <BS> :<C-u>TmuxNavigateLeft<CR>
-
-  function! s:fzf_statusline()
-    setlocal statusline=\FZF
-  endfunction
-
-  autocmd! User FzfStatusLine call <SID>fzf_statusline()
 endif
 
 
