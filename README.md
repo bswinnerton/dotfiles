@@ -77,6 +77,7 @@ stays behind in `~/.dotfiles` and can be deleted once the new setup works:
 | To | Do |
 | --- | --- |
 | Change a setting | Edit the file here, then `sudo darwin-rebuild switch --flake ~/.dotfiles` (macOS) or `home-manager switch --flake ~/.dotfiles#x86_64-linux` (Linux) |
+| Apply what is on GitHub | `reload` in fish: it pulls this repository, switches, and clears the terminal |
 | Add a tool, app, or plugin | Add its name to the list in the matching `.nix` file, then switch |
 | Update everything | `nix flake update`, then switch. `flake.lock` pins every package, plugin, and input |
 | Undo an update | `git checkout flake.lock`, then switch |
@@ -138,7 +139,7 @@ a machine adds on top:
   Rust, fzf with its fish and Neovim setup, agent configuration, and on a Mac
   the `rex` command for the Rex terminal and the personal apps, App Store apps,
   and services in `personal/darwin.nix`.
-- **work** (`work/`): the Stripe login snippet for fish.
+- **work** (`work/`): the Stripe login snippet and the `obj` alias for fish.
 
 `hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half
 of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
