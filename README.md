@@ -16,10 +16,11 @@ on Linux, home-manager runs on its own. The layout grew out of
 Install Nix with the [official installer](https://github.com/NixOS/nix-installer),
 which can also uninstall it, then clone this repository to `~/.dotfiles`.
 
-On macOS (`studio` is the host in `hosts/`):
+On macOS, where `flake.nix` has an entry named after each Mac (`studio`,
+`brooks-laptop`) and the switch picks the one matching the Mac's name:
 
 ```sh
-sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/.dotfiles#studio
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/.dotfiles
 ```
 
 On Linux (`x86_64-linux` or `aarch64-linux`):
@@ -54,7 +55,7 @@ so on a machine that used it, install Nix and then remove those links first:
 
 ```sh
 nix --extra-experimental-features 'nix-command flakes' build --no-link \
-  github:bswinnerton/dotfiles#darwinConfigurations.studio.system
+  github:bswinnerton/dotfiles#darwinConfigurations.$(scutil --get LocalHostName).system
 git -C ~/.dotfiles pull
 ~/.dotfiles/script/migrate --dry-run
 ~/.dotfiles/script/migrate
@@ -65,6 +66,10 @@ pull then brings to `~/.dotfiles`. It comes first because it is the slow part,
 and from the pull until the switch finishes a new terminal starts without its
 configuration. On Linux, build
 `#homeConfigurations.x86_64-linux.activationPackage` instead.
+
+On a personal Mac, also stop Homebrew's PostgreSQL and Redis before the switch
+(`brew services stop postgresql@14 redis`, with the names `brew services list`
+shows). The personal layer starts its own on the same ports, with empty data.
 
 `script/migrate` copies what only the old `~/.gitconfig` held (name, email,
 signing) to `~/.config/git/config.local`, and records each link it removes so
@@ -89,7 +94,7 @@ effect after a switch, and a program cannot write to its own managed file.
 
 ```
 flake.nix            inputs, and one entry per machine
-hosts/studio.nix     what is true of one machine only
+hosts/               what is true of one machine only
 darwin/              base, the Mac itself: Homebrew, macOS defaults
 home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
@@ -120,7 +125,8 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
 
 Command-line tools come from nixpkgs (`home/packages.nix`) at the same versions
 on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
-(`darwin/homebrew.nix`, and `personal/darwin.nix` for the personal layer): apps,
+(`darwin/homebrew.nix`, and `personal/darwin.nix` and `work/darwin.nix` for the
+layers): apps,
 App Store apps, ruby-build, which nixpkgs lacks, and libvirt, which a Ruby gem is
 built against.
 nix-darwin installs Homebrew itself and runs it on every switch.
@@ -142,8 +148,8 @@ a machine adds on top:
 - **work** (`work/`): the Stripe login snippet and the `obj` alias for fish,
   and on a Mac the Ghostty app (`work/darwin.nix`).
 
-`hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half
-of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
+`hosts/studio.nix` and `hosts/laptop.nix` import `personal/darwin.nix`, which
+also adds the home half of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
 lists neither gets the base alone.
 
 On a personal Mac, PostgreSQL and Redis are Nix services. They start at login,
