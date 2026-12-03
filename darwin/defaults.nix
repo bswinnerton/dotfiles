@@ -14,7 +14,6 @@
     finder = {
       FXPreferredViewStyle = "Nlsv"; # List view in all Finder windows
       ShowExternalHardDrivesOnDesktop = true;
-      ShowHardDrivesOnDesktop = true;
       ShowMountedServersOnDesktop = true;
       ShowRemovableMediaOnDesktop = true;
     };
