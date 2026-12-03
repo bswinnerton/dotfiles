@@ -41,7 +41,8 @@ in
   services.tailscale.enable = true;
 
   homebrew = {
-    # The ruby-libvirt gem is built against Homebrew's libvirt.
+    # The ruby-libvirt gem is built against Homebrew's libvirt. It also brings
+    # gmp, which the Ruby compiled on this machine links against.
     brews = [ "libvirt" ];
 
     casks = [

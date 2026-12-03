@@ -120,8 +120,8 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
 Command-line tools come from nixpkgs (`home/packages.nix`) at the same versions
 on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
 (`darwin/homebrew.nix`, and `personal/darwin.nix` for the personal layer): apps,
-App Store apps, ruby-build, which nixpkgs lacks, and the libraries that Ruby and
-its gems are built against (gmp, libvirt).
+App Store apps, ruby-build, which nixpkgs lacks, and libvirt, which a Ruby gem is
+built against.
 nix-darwin installs Homebrew itself and runs it on every switch.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves
