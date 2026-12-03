@@ -93,7 +93,7 @@ hosts/studio.nix     what is true of one machine only
 darwin/              base, the Mac itself: Homebrew, macOS defaults
 home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
-  fish/ ghostty/ git/ neovim/ tmux/ bin/ darwin/
+  backgrounds/ fish/ ghostty/ git/ neovim/ tmux/ bin/ darwin/
 personal/            layer for my own machines only
 work/                layer for work machines only
 script/migrate       one-time move off the old installer
@@ -113,8 +113,8 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
   that nixpkgs does not package are pinned there by commit. The spell file is
   read-only, so add words to `home/neovim/config/spell/en.utf-8.add`.
 - **tmux** plugins are pinned the same way and appended to `~/.tmux.conf`.
-- **macOS-only** files (Hammerspoon, backgrounds) live in `home/darwin` and do
-  nothing on Linux.
+- **macOS-only** files (Hammerspoon, the password prompt for GnuPG) live in
+  `home/darwin` and do nothing on Linux.
 
 ## Packages and apps
 
