@@ -2,17 +2,23 @@
 # services run by `brew services`, and a few tools nixpkgs does not package
 # (goenv, jenv, ruby-build; rbenv stays beside ruby-build, which it needs).
 # Command-line tools come from home/packages.nix instead.
-{ username, ... }:
+{ config, lib, username, ... }:
 {
   # Installs Homebrew, or adopts the copy that is already there.
   nix-homebrew = {
     enable = true;
     user = username;
     autoMigrate = true;
-    # Its fish setup puts Homebrew ahead of everything else on PATH.
-    # conf.d/09-homebrew-path.fish adds Homebrew behind Nix and ~/bin instead.
+    # These would put Homebrew first on PATH; it goes last, below.
+    enableBashIntegration = false;
     enableFishIntegration = false;
+    enableZshIntegration = false;
   };
+
+  environment.systemPath = lib.mkAfter [
+    "${config.homebrew.prefix}/bin"
+    "${config.homebrew.prefix}/sbin"
+  ];
 
   homebrew = {
     enable = true;
