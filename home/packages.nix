@@ -4,9 +4,9 @@
   home.packages =
     with pkgs;
     [
-      bat
       fnm
       fzf
+      gh
       git
       gnupg
       gnutar

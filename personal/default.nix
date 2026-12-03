@@ -7,7 +7,6 @@
   home.packages = with pkgs; [
     ansible
     bgpq3
-    gh
     imagemagick
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ mas ];
 
