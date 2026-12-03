@@ -4,7 +4,7 @@
   #
   # Linking files one at a time, instead of the directory, leaves the directory
   # writable and lets another module switch off a single file by its target
-  # path, e.g. `xdg.configFile."fish/functions/worktree.fish".enable = false`.
+  # path, e.g. `xdg.configFile."fish/functions/ssh.fish".enable = false`.
   linkFiles = target: dir:
     lib.listToAttrs (map (file: {
       name = "${target}/${lib.removePrefix "${toString dir}/" (toString file)}";

@@ -92,7 +92,7 @@ hosts/studio.nix     what is true of one machine only
 darwin/              base, the Mac itself: Homebrew, macOS defaults
 home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
-  fish/ git/ neovim/ tmux/ bin/ darwin/
+  backgrounds/ fish/ ghostty/ git/ neovim/ tmux/ bin/ darwin/
 personal/            layer for my own machines only
 work/                layer for work machines only
 script/migrate       one-time move off the old installer
@@ -112,7 +112,7 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
   that nixpkgs does not package are pinned there by commit. The spell file is
   read-only, so add words to `home/neovim/config/spell/en.utf-8.add`.
 - **tmux** plugins are pinned the same way and appended to `~/.tmux.conf`.
-- **macOS-only** files (Hammerspoon, Ghostty, backgrounds) live in
+- **macOS-only** files (Hammerspoon, the password prompt for GnuPG) live in
   `home/darwin` and do nothing on Linux.
 
 ## Packages and apps
@@ -134,9 +134,10 @@ switch remove them. Do that only once nothing still depends on a Homebrew copy.
 a machine adds on top:
 
 - **personal** (`personal/`): Neptune tooling (`drac-proxy`, `vnc-to-virsh`,
-  `macgen`, the iDRAC userscript, Ansible, bgpq3), agent configuration, and on
-  a Mac the `rex` command for the Rex terminal and the personal apps, App Store
-  apps, and services in `personal/darwin.nix`.
+  `macgen`, the iDRAC userscript, Ansible, bgpq3), network tools, mosh, Go and
+  Rust, fzf with its fish and Neovim setup, agent configuration, and on a Mac
+  the `rex` command for the Rex terminal and the personal apps, App Store apps,
+  and services in `personal/darwin.nix`.
 - **work** (`work/`): the Stripe login snippet for fish.
 
 `hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half
@@ -167,7 +168,7 @@ and switch off any file of the base by its path under `$HOME`:
 
 ```nix
 {
-  xdg.configFile."fish/functions/worktree.fish".enable = false;
+  xdg.configFile."fish/functions/ssh.fish".enable = false;
   xdg.configFile."fish/conf.d/38-shell-secrets.fish".enable = false;
   xdg.configFile."git/config.local".source = ./gitconfig;
 }

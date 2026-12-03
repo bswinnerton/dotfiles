@@ -22,3 +22,9 @@ let g:fzf_colors = {
   \ 'marker':  ['fg', 'Keyword'],
   \ 'spinner': ['fg', 'Label'],
   \ 'header':  ['fg', 'Comment'] }
+
+function! s:fzf_statusline()
+  setlocal statusline=\FZF
+endfunction
+
+autocmd! User FzfStatusLine call <SID>fzf_statusline()
