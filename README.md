@@ -17,7 +17,9 @@ Install Nix with the [official installer](https://github.com/NixOS/nix-installer
 which can also uninstall it, then clone this repository to `~/.dotfiles`.
 
 On macOS, where `flake.nix` has an entry named after each Mac (`studio`,
-`brooks-laptop`) and the switch picks the one matching the Mac's name:
+`laptop`) and the switch picks the one matching the Mac's local hostname
+(`scutil --get LocalHostName`). End the command with `#laptop` the first time
+on a Mac that does not have that name yet; the switch then gives it the name:
 
 ```sh
 sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/.dotfiles
@@ -55,13 +57,14 @@ so on a machine that used it, install Nix and then remove those links first:
 
 ```sh
 nix --extra-experimental-features 'nix-command flakes' build --no-link \
-  github:bswinnerton/dotfiles#darwinConfigurations.$(scutil --get LocalHostName).system
+  github:bswinnerton/dotfiles#darwinConfigurations.studio.system
 git -C ~/.dotfiles pull
 ~/.dotfiles/script/migrate --dry-run
 ~/.dotfiles/script/migrate
 ```
 
-Then switch as above. The build takes `main` from GitHub, the same commit the
+Then switch as above. Put the Mac's own entry in place of `studio`. The build
+takes `main` from GitHub, the same commit the
 pull then brings to `~/.dotfiles`. It comes first because it is the slow part,
 and from the pull until the switch finishes a new terminal starts without its
 configuration. On Linux, build

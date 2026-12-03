@@ -63,7 +63,7 @@
       # One per Mac, named after the Mac (`scutil --get LocalHostName`), which is
       # how `darwin-rebuild switch --flake .` finds its own.
       darwinConfigurations.studio = mkDarwin { modules = [ ./hosts/studio.nix ]; };
-      darwinConfigurations.brooks-laptop = mkDarwin { modules = [ ./hosts/laptop.nix ]; };
+      darwinConfigurations.laptop = mkDarwin { modules = [ ./hosts/laptop.nix ]; };
 
       # home-manager switch --flake .#x86_64-linux
       homeConfigurations = lib.genAttrs linux (system: mkHome { inherit system; modules = [ ./personal ]; });
