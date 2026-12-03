@@ -140,8 +140,8 @@ a machine adds on top:
 
 - **personal** (`personal/`): Neptune tooling (`drac-proxy`, `vnc-to-virsh`,
   `macgen`, the iDRAC userscript, Ansible, bgpq3), agent configuration, and on
-  a Mac the personal apps, App Store apps, and services in
-  `personal/darwin.nix`.
+  a Mac the `rex` command for the Rex terminal and the personal apps, App Store
+  apps, and services in `personal/darwin.nix`.
 - **work** (`work/`): the Stripe login snippet for fish.
 
 `hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half
