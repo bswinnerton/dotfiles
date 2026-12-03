@@ -14,14 +14,19 @@
 
     # The fonts repository is private, so it cannot be a flake input without
     # giving Nix credentials. Clone it when Git can, and skip quietly until then
-    # (`gh auth login && gh auth setup-git`).
-    home.activation.fonts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # (`gh auth login && gh auth setup-git`). The time limit is for a Keychain
+    # prompt that nobody is at the screen to answer, and the clone is moved into
+    # place only when it is complete.
+    home.activation.fonts = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       fonts="$HOME/.local/share/dotfiles-fonts"
       if [ ! -d "$fonts" ]; then
-        if GIT_TERMINAL_PROMPT=0 ${pkgs.git}/bin/git clone --quiet --no-checkout \
-            https://github.com/bswinnerton/dotfiles-fonts.git "$fonts" 2>/dev/null; then
-          ${pkgs.git}/bin/git -C "$fonts" checkout --quiet --detach 4b19680612cbee9aa26be7af2824c5285c6060a8
+        rm -rf "$fonts.partial"
+        if GIT_TERMINAL_PROMPT=0 ${pkgs.coreutils}/bin/timeout 30 ${pkgs.git}/bin/git clone --quiet --no-checkout \
+            https://github.com/bswinnerton/dotfiles-fonts.git "$fonts.partial" 2>/dev/null \
+            && ${pkgs.git}/bin/git -C "$fonts.partial" checkout --quiet --detach 4b19680612cbee9aa26be7af2824c5285c6060a8; then
+          mv "$fonts.partial" "$fonts"
         else
+          rm -rf "$fonts.partial"
           echo "fonts: skipped, cannot clone bswinnerton/dotfiles-fonts without GitHub credentials"
         fi
       fi
