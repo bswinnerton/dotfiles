@@ -2,7 +2,6 @@ if not status is-interactive
   return
 end
 
-set -gx BAT_THEME base16
 set -gx GPG_TTY (tty)
 
 # Touch ID can't approve 1Password CLI requests when nobody is at the screen (SSH, or a remote
