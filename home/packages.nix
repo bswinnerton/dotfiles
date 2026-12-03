@@ -33,6 +33,8 @@
       coreutils-prefixed
       (writeShellScriptBin "timeout" ''exec ${coreutils}/bin/timeout "$@"'')
       iproute2mac
+      # Fails to build on Linux in nixpkgs 26.11.
+      kcat
       reattach-to-user-namespace
     ];
 }
