@@ -1,6 +1,6 @@
 # The personal layer on a Mac: apps from Homebrew, the local databases, and
 # ./default.nix for $HOME.
-{ config, pkgs, username, ... }:
+{ config, lib, pkgs, username, ... }:
 let
   # PostgreSQL and Redis run as the user, so their data lives in the home folder.
   data = "${config.users.users.${username}.home}/.local/share";
@@ -37,9 +37,6 @@ in
     /usr/bin/sudo -u ${username} /bin/mkdir -p ${data}/redis
   '';
 
-  # Keeps its sign-in in /Library/Tailscale, where Homebrew's copy kept it too.
-  services.tailscale.enable = true;
-
   homebrew = {
     # The ruby-libvirt gem is built against Homebrew's libvirt. It also brings
     # gmp, which the Ruby compiled on this machine links against.
@@ -48,6 +45,7 @@ in
     casks = [
       "1password"
       "1password-cli"
+      "affinity"
       "chatgpt"
       "claude"
       "cleanshot"
@@ -61,16 +59,22 @@ in
       "rectangle"
       "slack"
       "spotify"
+      "wireshark-app"
       "zoom"
-    ];
+    ]
+    # Tailscale is the app, except on a Mac that runs it as a service instead.
+    ++ lib.optional (!config.services.tailscale.enable) "tailscale-app";
 
     # Requires being signed in to the App Store.
     masApps = {
       "1Password for Safari" = 1569813296;
       "Keynote" = 361285480;
+      "Kindle" = 302584613;
       "Numbers" = 361304891;
       "Pages" = 361309726;
+      "Speedtest" = 1153157709;
       "Things" = 904280696;
+      "WireGuard" = 1451685025;
     };
   };
 }

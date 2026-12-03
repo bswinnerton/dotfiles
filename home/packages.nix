@@ -9,6 +9,7 @@
       git
       gnupg
       gnutar
+      herdr
       htop
       jq
       ripgrep

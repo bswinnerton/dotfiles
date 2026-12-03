@@ -9,8 +9,12 @@ in
 
   home.packages = with pkgs; [
     ansible
+    awscli2
     bat
     bgpq3
+    btop
+    curl
+    dust
     fzf
     go
     grpcurl
@@ -25,6 +29,8 @@ in
     mosh
     mtr
     nmap
+    oha
+    overmind
     rustup
   ] ++ lib.optionals isDarwin [ iproute2mac mas ];
 
