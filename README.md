@@ -13,7 +13,8 @@ on Linux, home-manager runs on its own. The layout grew out of
 
 ## Installation
 
-Install Nix, then clone this repository to `~/.dotfiles`.
+Install Nix with the [official installer](https://github.com/NixOS/nix-installer),
+which can also uninstall it, then clone this repository to `~/.dotfiles`.
 
 On macOS (`studio` is the host in `hosts/`):
 
@@ -31,6 +32,16 @@ A fresh Nix may need `--extra-experimental-features 'nix-command flakes'` on
 that first command. A file already in the way is renamed with a `.before-nix`
 suffix rather than overwritten. `~/.gitconfig` and `~/.config/fish/config.fish`
 are not managed.
+
+On macOS the first switch stops, before changing anything, at files in `/etc`
+that it would replace but did not write: `/etc/nix/nix.conf` from the installer,
+and `/etc/shells` if it has been edited. Rename each as the message says and run
+the switch again:
+
+```sh
+sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
+sudo mv /etc/shells /etc/shells.before-nix-darwin
+```
 
 Nothing changes your login shell. Select fish with `chsh` once it is in
 `/etc/shells` (nix-darwin adds it on macOS).
