@@ -168,7 +168,7 @@ and switch off any file of the base by its path under `$HOME`:
 
 ```nix
 {
-  xdg.configFile."fish/functions/worktree.fish".enable = false;
+  xdg.configFile."fish/functions/ssh.fish".enable = false;
   xdg.configFile."fish/conf.d/38-shell-secrets.fish".enable = false;
   xdg.configFile."git/config.local".source = ./gitconfig;
 }
