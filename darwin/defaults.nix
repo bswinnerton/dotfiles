@@ -8,9 +8,7 @@
       KeyRepeat = 1;
     };
 
-    # Tap to click, on a laptop's own trackpad and on a Bluetooth one.
-    trackpad.Clicking = true;
-    CustomUserPreferences."com.apple.driver.AppleBluetoothMultitouch.trackpad".Clicking = true;
+    trackpad.Clicking = true; # Tap to click, on a built-in or a Bluetooth trackpad
 
     finder = {
       FXPreferredViewStyle = "Nlsv"; # List view in all Finder windows
