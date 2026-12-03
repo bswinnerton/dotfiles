@@ -9,10 +9,7 @@
     bgpq3
     gh
     imagemagick
-  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-    libvirt
-    mas
-  ];
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ mas ];
 
   home.file = lib.mkMerge [
     (linkFiles "bin" ./bin)

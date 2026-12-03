@@ -1,6 +1,6 @@
-# Homebrew still supplies what Nix cannot on a Mac: apps, App Store apps, and
+# Homebrew still supplies what Nix cannot on a Mac: apps, App Store apps,
 # ruby-build, which nixpkgs does not package (rbenv stays beside ruby-build,
-# which it needs).
+# which it needs), and the libraries that Ruby and its gems are built against.
 # Command-line tools come from home/packages.nix instead.
 { username, ... }:
 {
@@ -14,6 +14,12 @@
   homebrew = {
     enable = true;
 
-    brews = [ "rbenv" "ruby-build" ];
+    brews = [
+      "rbenv"
+      "ruby-build"
+      # Ruby links against gmp when it is installed and then cannot start
+      # without it, so it is installed on purpose, not as a leftover dependency.
+      "gmp"
+    ];
   };
 }

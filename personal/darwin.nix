@@ -41,6 +41,9 @@ in
   services.tailscale.enable = true;
 
   homebrew = {
+    # The ruby-libvirt gem is built against Homebrew's libvirt.
+    brews = [ "libvirt" ];
+
     casks = [
       "1password"
       "1password-cli"
