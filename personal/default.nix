@@ -9,12 +9,14 @@
     bgpq3
     gh
     imagemagick
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+    libvirt
+    mas
   ];
 
   home.file = lib.mkMerge [
-    (linkFiles "bin" ./bin/scripts)
+    (linkFiles "bin" ./bin)
     (linkFiles ".tmuxinator" ./tmuxinator)
-    (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (linkFiles "bin" ./bin/darwin))
     # Rex, the terminal, puts its `rex` command on the PATH only inside its own
     # terminals. This is the same copy, for anything started elsewhere, such as
     # an agent that needs to read a terminal. Rex installs and updates itself.

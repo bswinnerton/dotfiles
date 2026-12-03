@@ -6,8 +6,6 @@
 
   homebrew = {
     brews = [
-      "libvirt"
-      "mas"
       # Versioned formulae are not linked by default, which would leave psql
       # off the PATH.
       { name = "postgresql@18"; link = true; }
