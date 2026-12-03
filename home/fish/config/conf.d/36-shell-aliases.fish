@@ -3,9 +3,7 @@ if not status is-interactive
 end
 
 alias be "bundle exec"
-alias gist "gist -p"
 alias gti "git"
-alias history "less ~/.local/share/fish/fish_history"
 if test (uname) = Darwin
   alias ls "ls -GpF"
 else
@@ -21,5 +19,4 @@ function reload
   end
   test -f ~/.config/fish/config.fish; and source ~/.config/fish/config.fish
 end
-alias tmux "tmux -2"
 alias vim "nvim"

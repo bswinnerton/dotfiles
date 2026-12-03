@@ -7,7 +7,6 @@
     ./git
     ./neovim
     ./tmux
-    ./shell
     ./bin
     ./darwin
   ];

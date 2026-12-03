@@ -1,9 +1,6 @@
 " Map CtrlP to FZF
 nnoremap <C-p> :GFiles<CR>
 
-" Make jump to tag open up FZF
-nnoremap <c-]> :Tags <c-r><c-w><cr>
-
 " Create a search command that uses Ripgrep and offers previews
 command! -bang -complete=file -nargs=* Search
   \ call fzf#vim#grep(
