@@ -55,8 +55,10 @@
       # A private overlay flake builds its machines with these; see the README.
       lib = { inherit mkHome mkDarwin; };
 
-      # The work layer, for that overlay flake to list among its modules.
+      # The work layer, for that overlay flake to list among its modules: the
+      # first on Linux, the second on a Mac.
       homeModules.work = ./work;
+      darwinModules.work = ./work/darwin.nix;
 
       # darwin-rebuild switch --flake .#studio
       darwinConfigurations.studio = mkDarwin { modules = [ ./hosts/studio.nix ]; };

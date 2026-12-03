@@ -139,7 +139,8 @@ a machine adds on top:
   Rust, fzf with its fish and Neovim setup, agent configuration, and on a Mac
   the `rex` command for the Rex terminal and the personal apps, App Store apps,
   and services in `personal/darwin.nix`.
-- **work** (`work/`): the Stripe login snippet and the `obj` alias for fish.
+- **work** (`work/`): the Stripe login snippet and the `obj` alias for fish,
+  and on a Mac the Ghostty app (`work/darwin.nix`).
 
 `hosts/studio.nix` imports `personal/darwin.nix`, which also adds the home half
 of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
@@ -147,7 +148,8 @@ lists neither gets the base alone.
 
 On a personal Mac, PostgreSQL and Redis are Nix services. They start at login,
 accept connections from that machine only, with no password, and keep their
-data under `~/.local/share`. Tailscale is a Nix service too, started at boot.
+data under `~/.local/share`. Tailscale is the app from Homebrew, except on the
+Studio, where `hosts/studio.nix` runs it as a Nix service started at boot.
 
 A work machine is built by a separate private flake on top of this one:
 
@@ -177,7 +179,9 @@ and switch off any file of the base by its path under `$HOME`:
 
 `~/.config/git/config` ends by including `~/.config/git/config.local`, which is
 where identity and signing settings belong. `dotfiles.lib.mkDarwin` takes
-`modules` (nix-darwin) and `homeModules` (home-manager) the same way. Packages
+`modules` (nix-darwin) and `homeModules` (home-manager) the same way; on a work
+Mac, list `dotfiles.darwinModules.work` among `modules`, which also adds the
+home half. Packages
 cannot be removed from a list by a later module, so anything a work machine
 should not get belongs in the personal layer.
 
