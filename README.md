@@ -147,6 +147,10 @@ a machine adds on top:
 of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
 lists neither gets the base alone.
 
+On a personal Mac, PostgreSQL and Redis are Nix services. They start at login,
+accept connections from that machine only, with no password, and keep their
+data under `~/.local/share`.
+
 A work machine is built by a separate private flake on top of this one:
 
 ```nix
