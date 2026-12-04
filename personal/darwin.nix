@@ -37,13 +37,6 @@ in
     /usr/bin/sudo -u ${username} /bin/mkdir -p ${data}/redis
   '';
 
-  # Homebrew has no entry for Rex, so this repository carries one. Rex updates
-  # itself once installed; the version there only matters on a new Mac.
-  nix-homebrew.taps."bswinnerton/homebrew-dotfiles" = builtins.path {
-    path = ./homebrew-tap;
-    name = "homebrew-dotfiles";
-  };
-
   homebrew = {
     # The ruby-libvirt gem is built against Homebrew's libvirt. It also brings
     # gmp, which the Ruby compiled on this machine links against.
@@ -64,11 +57,11 @@ in
       "istat-menus"
       "raycast"
       "rectangle"
+      "rex-app"
       "slack"
       "spotify"
       "wireshark-app"
       "zoom"
-      "bswinnerton/dotfiles/rex"
     ]
     # Tailscale is the app, except on a Mac that runs it as a service instead.
     ++ lib.optional (!config.services.tailscale.enable) "tailscale-app";

@@ -23,6 +23,11 @@
   homebrew = {
     enable = true;
 
+    # Fetch Homebrew's current catalogue before installing, so that an app
+    # added to it since this Mac last looked can be found. This upgrades
+    # nothing: apps keep updating themselves.
+    onActivation.autoUpdate = true;
+
     brews = [ "rbenv" "ruby-build" ];
   };
 }
