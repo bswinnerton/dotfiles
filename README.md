@@ -47,36 +47,6 @@ sudo mv /etc/shells /etc/shells.before-nix-darwin
 On macOS the switch makes the fish that Nix installs your login shell. On Linux
 nothing changes it.
 
-### Moving a machine off the old installer
-
-The old installer linked files and whole directories in `$HOME` into this
-checkout. A switch stops at the first directory link, such as `~/.config/fish`,
-so on a machine that used it, install Nix and then remove those links first:
-
-```sh
-nix --extra-experimental-features 'nix-command flakes' build --no-link \
-  github:bswinnerton/dotfiles#darwinConfigurations.$(scutil --get LocalHostName).system
-git -C ~/.dotfiles pull
-~/.dotfiles/script/migrate --dry-run
-~/.dotfiles/script/migrate
-```
-
-Then switch as above. The build takes `main` from GitHub, the same commit the
-pull then brings to `~/.dotfiles`. It comes first because it is the slow part,
-and from the pull until the switch finishes a new terminal starts without its
-configuration. On Linux, build
-`#homeConfigurations.x86_64-linux.activationPackage` instead.
-
-On a personal Mac, also stop Homebrew's PostgreSQL and Redis before the switch
-(`brew services stop postgresql@14 redis`, with the names `brew services list`
-shows). The personal layer starts its own on the same ports, with empty data.
-
-`script/migrate` copies what only the old `~/.gitconfig` held (name, email,
-signing) to `~/.config/git/config.local`, and records each link it removes so
-that `script/migrate --undo` can put them back. What the old checkout ignored
-stays behind in `~/.dotfiles` and can be deleted once the new setup works:
-`vim/vim.symlink` (plugins and undo history) and `git/gitconfig.symlink`.
-
 ## Day to day
 
 | To | Do |
@@ -101,7 +71,6 @@ home/                base, everything under $HOME, one directory per topic
   backgrounds/ fish/ ghostty/ git/ neovim/ tmux/ bin/ darwin/
 personal/            layer for my own machines only
 work/                layer for work machines only
-script/migrate       one-time move off the old installer
 ```
 
 Each topic is a `default.nix` saying where its files go, next to the files
