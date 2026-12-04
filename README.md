@@ -67,11 +67,12 @@ and from the pull until the switch finishes a new terminal starts without its
 configuration. On Linux, build
 `#homeConfigurations.x86_64-linux.activationPackage` instead.
 
-On a personal Mac, stop Homebrew's PostgreSQL and Redis before `script/migrate`,
-which takes `brew` off the PATH until the switch has run. Use the names that
-`brew services list` shows, for example `brew services stop postgresql@14` and
-`brew services stop redis`. The personal layer starts its own on the same
-ports, with empty data.
+On a personal Mac, stop Homebrew's PostgreSQL and Redis before the commands
+above. Use the names that `brew services list` shows, for example
+`brew services stop postgresql@14` and `brew services stop redis`. After the
+pull, a new terminal has no `brew` on its PATH until the switch has run; call
+it there by its full path, `/opt/homebrew/bin/brew` on Apple silicon. The
+personal layer starts its own on the same ports, with empty data.
 
 `script/migrate` copies what only the old `~/.gitconfig` held (name, email,
 signing) to `~/.config/git/config.local`, and records each link it removes so
