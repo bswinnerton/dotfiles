@@ -11,9 +11,9 @@
   programs.fish.enable = true;
   environment.shells = [ pkgs.fish ];
 
-  # Geist Mono, which the Ghostty config asks for. The package also holds
-  # Geist, Geist Pixel and Geist Serif, and each of them in several formats,
-  # so this takes only the Geist Mono OpenType files.
+  # Geist Mono, which the Ghostty config asks for. nix-darwin installs every
+  # font file in a package, and geist-font holds four families with Geist
+  # Mono three times over, so this takes only the Geist Mono OpenType files.
   fonts.packages = [
     (pkgs.runCommand "geist-mono" { } ''
       install -Dm444 -t $out/share/fonts/opentype \
