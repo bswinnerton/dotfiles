@@ -8,6 +8,17 @@ in
 {
   home-manager.users.${username}.imports = [ ./. ];
 
+  # Installs Homebrew, or adopts the copy that is already there.
+  nix-homebrew = {
+    enable = true;
+    user = username;
+    autoMigrate = true;
+    # These would put Homebrew first on PATH; darwin/homebrew.nix puts it last.
+    enableBashIntegration = false;
+    enableFishIntegration = false;
+    enableZshIntegration = false;
+  };
+
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_18;

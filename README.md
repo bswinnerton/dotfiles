@@ -98,7 +98,8 @@ on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
 layers): apps,
 App Store apps, ruby-build, which nixpkgs lacks, and libvirt, which a Ruby gem is
 built against.
-nix-darwin installs Homebrew itself and runs it on every switch. A switch
+On my own Macs nix-homebrew installs Homebrew itself (`personal/darwin.nix`);
+a Mac without that layer uses the one already there. nix-darwin runs it on every switch. A switch
 installs what is missing and upgrades nothing, so each app keeps updating
 itself. It does not fetch Homebrew's catalogue: before adding an app that
 Homebrew listed only recently, run `brew update` on each Mac.
@@ -162,6 +163,12 @@ Mac, list `dotfiles.darwinModules.work` among `modules`, which also adds the
 home half. Packages
 cannot be removed from a list by a later module, so anything a work machine
 should not get belongs in the personal layer.
+
+`reload` pulls and switches `~/.dotfiles`. On a machine built by the private
+flake, set `dotfiles_flake` in fish to its checkout, and `dotfiles_flake_args`
+to any further arguments for the switch, such as
+`--override-input dotfiles github:bswinnerton/dotfiles` to build on the latest
+commit here rather than the one the private flake's lock file pins.
 
 ## Tests
 
