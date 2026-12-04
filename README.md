@@ -70,7 +70,6 @@ home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
   backgrounds/ fish/ ghostty/ git/ neovim/ tmux/ bin/ darwin/
 personal/            layer for my own machines only
-work/                layer for work machines only
 ```
 
 Each topic is a `default.nix` saying where its files go, next to the files
@@ -94,8 +93,8 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
 
 Command-line tools come from nixpkgs (`home/packages.nix`) at the same versions
 on macOS and Linux. Homebrew remains for what Nix cannot supply on a Mac
-(`darwin/homebrew.nix`, and `personal/darwin.nix` and `work/darwin.nix` for the
-layers): apps,
+(`darwin/homebrew.nix`, and `personal/darwin.nix` for the
+layer): apps,
 App Store apps, ruby-build, which nixpkgs lacks, and libvirt, which a Ruby gem is
 built against.
 On my own Macs nix-homebrew installs Homebrew itself (`personal/darwin.nix`);
@@ -118,8 +117,6 @@ a machine adds on top:
   Rust, fzf with its fish and Neovim setup, agent configuration, and on a Mac
   the `rex` command for the Rex terminal and the personal apps, App Store apps,
   and services in `personal/darwin.nix`.
-- **work** (`work/`): the Stripe login snippet and the `obj` alias for fish,
-  and on a Mac the Ghostty app (`work/darwin.nix`).
 
 `hosts/studio.nix` and `hosts/laptop.nix` import `personal/darwin.nix`, which
 also adds the home half of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
@@ -130,7 +127,8 @@ accept connections from that machine only, with no password, and keep their
 data under `~/.local/share`. Tailscale is the app from Homebrew, except on the
 Studio, where `hosts/studio.nix` runs it as a Nix service started at boot.
 
-A work machine is built by a separate private flake on top of this one:
+Any other machine, such as one for work, is built by a separate private flake
+on top of this one, which adds its own layer:
 
 ```nix
 {
@@ -139,7 +137,7 @@ A work machine is built by a separate private flake on top of this one:
   outputs = { dotfiles, ... }: {
     homeConfigurations.devbox = dotfiles.lib.mkHome {
       system = "x86_64-linux";
-      modules = [ dotfiles.homeModules.work ./work.nix ];
+      modules = [ ./work.nix ];
     };
   };
 }
@@ -158,9 +156,7 @@ and switch off any file of the base by its path under `$HOME`:
 
 `~/.config/git/config` ends by including `~/.config/git/config.local`, which is
 where identity and signing settings belong. `dotfiles.lib.mkDarwin` takes
-`modules` (nix-darwin) and `homeModules` (home-manager) the same way; on a work
-Mac, list `dotfiles.darwinModules.work` among `modules`, which also adds the
-home half. Packages
+`modules` (nix-darwin) and `homeModules` (home-manager) the same way. Packages
 cannot be removed from a list by a later module, so anything a work machine
 should not get belongs in the personal layer.
 

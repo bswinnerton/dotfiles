@@ -32,7 +32,12 @@ in
     oha
     overmind
     rustup
-  ] ++ lib.optionals isDarwin [ iproute2mac mas ];
+  ]
+  # GNU coreutils at the same version as everywhere else. Only here: a Linux
+  # system has its own, which can also look up accounts from a directory
+  # service that Nix's copy cannot.
+  ++ lib.optionals (!isDarwin) [ coreutils ]
+  ++ lib.optionals isDarwin [ iproute2mac mas ];
 
   # fzf in Neovim: Ctrl-P to open a file, :Search to search inside files.
   programs.neovim.plugins = [ pkgs.vimPlugins.fzf-vim ];
