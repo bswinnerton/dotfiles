@@ -57,6 +57,7 @@ in
       "istat-menus"
       "raycast"
       "rectangle"
+      "rex-app"
       "slack"
       "spotify"
       "wireshark-app"
