@@ -16,7 +16,6 @@
       rsync
       wget
     ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [ coreutils ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
       # GNU coreutils with a `g` prefix, as Homebrew installs them, so `ls`
       # stays the macOS one. `timeout` has no macOS equivalent to shadow.
