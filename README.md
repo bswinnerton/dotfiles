@@ -126,8 +126,10 @@ lists neither gets the base alone.
 
 On a personal Mac, PostgreSQL and Redis are Nix services. They start at login,
 accept connections from that machine only, with no password, and keep their
-data under `~/.local/share`. Tailscale is the app from Homebrew, except on the
-Studio, where `hosts/studio.nix` runs it as a Nix service started at boot.
+data under `~/.local/share`. Tailscale is the app from Homebrew. The Studio also
+runs Tailscale's daemon as a Nix service started at boot (`hosts/studio.nix`),
+because only the daemon accepts `tailscale ssh` connections and only the app
+can use an exit node.
 
 A work machine is built by a separate private flake on top of this one:
 
