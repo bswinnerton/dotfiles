@@ -41,7 +41,8 @@ in
     (linkFiles "bin" ./bin)
     # Rex, the terminal, puts its `rex` command on the PATH only inside its own
     # terminals. This is the same copy, for anything started elsewhere, such as
-    # an agent that needs to read a terminal. Rex installs and updates itself.
+    # an agent that needs to read a terminal. Rex puts it there the first time it
+    # runs and keeps it current.
     (lib.mkIf isDarwin {
       "bin/rex".source = config.lib.file.mkOutOfStoreSymlink
         "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex";
