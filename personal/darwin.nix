@@ -1,6 +1,6 @@
 # The personal layer on a Mac: apps from Homebrew, the local databases, and
 # ./default.nix for $HOME.
-{ config, lib, pkgs, username, ... }:
+{ config, pkgs, username, ... }:
 let
   # PostgreSQL and Redis run as the user, so their data lives in the home folder.
   data = "${config.users.users.${username}.home}/.local/share";
@@ -60,11 +60,10 @@ in
       "rex-app"
       "slack"
       "spotify"
+      "tailscale-app"
       "wireshark-app"
       "zoom"
-    ]
-    # Tailscale is the app, except on a Mac that runs it as a service instead.
-    ++ lib.optional (!config.services.tailscale.enable) "tailscale-app";
+    ];
 
     # Requires being signed in to the App Store.
     masApps = {
