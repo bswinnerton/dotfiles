@@ -99,8 +99,9 @@ layers): apps,
 App Store apps, ruby-build, which nixpkgs lacks, and libvirt, which a Ruby gem is
 built against.
 nix-darwin installs Homebrew itself and runs it on every switch. A switch
-fetches Homebrew's current catalogue, installs what is missing and upgrades
-nothing, so each app keeps updating itself.
+installs what is missing and upgrades nothing, so each app keeps updating
+itself. It does not fetch Homebrew's catalogue: before adding an app that
+Homebrew listed only recently, run `brew update` on each Mac.
 
 `hosts/studio.nix` sets `homebrew.onActivation.cleanup = "none"`, which leaves
 undeclared Homebrew packages alone. Setting it to `"uninstall"` makes every
