@@ -127,6 +127,10 @@ accept connections from that machine only, with no password, and keep their
 data under `~/.local/share`. Tailscale is the app from Homebrew, except on the
 Studio, where `hosts/studio.nix` runs it as a Nix service started at boot.
 
+Xcode comes from the App Store. Each switch selects it, agrees to its license,
+lets it install its own components, and downloads the iOS simulator if none is
+installed.
+
 Any other machine, such as one for work, is built by a separate private flake
 on top of this one, which adds its own layer:
 

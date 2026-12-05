@@ -48,6 +48,28 @@ in
     /usr/bin/sudo -u ${username} /bin/mkdir -p ${data}/redis
   '';
 
+  # Xcode comes from the App Store (masApps below). It cannot build until it
+  # is the selected developer directory, its license is agreed to and it has
+  # installed its own components. The iOS simulator is a separate download,
+  # made as the user. This step runs before the switch records the new system
+  # as current, so a failure here must not end it.
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    if [ -d /Applications/Xcode.app ]; then
+      echo >&2 "setting up Xcode..."
+      asUser() {
+        /bin/launchctl asuser "$(/usr/bin/id -u ${username})" \
+          /usr/bin/sudo -u ${username} --set-home "$@"
+      }
+      {
+        /usr/bin/xcode-select -s /Applications/Xcode.app &&
+        /usr/bin/xcodebuild -license accept &&
+        /usr/bin/xcodebuild -runFirstLaunch &&
+        { asUser /usr/bin/xcrun simctl list runtimes | /usr/bin/grep iOS >/dev/null ||
+          asUser /usr/bin/xcodebuild -downloadPlatform iOS; }
+      } || echo >&2 "warning: Xcode setup did not finish"
+    fi
+  '';
+
   homebrew = {
     # The ruby-libvirt gem is built against Homebrew's libvirt. It also brings
     # gmp, which the Ruby compiled on this machine links against.
@@ -87,6 +109,7 @@ in
       "Speedtest" = 1153157709;
       "Things" = 904280696;
       "WireGuard" = 1451685025;
+      "Xcode" = 497799835;
     };
   };
 }
