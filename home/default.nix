@@ -3,7 +3,6 @@
 {
   imports = [
     ./packages.nix
-    ./backgrounds
     ./fish
     ./ghostty
     ./git
