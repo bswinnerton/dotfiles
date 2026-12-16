@@ -136,6 +136,18 @@ each host file sets that Mac's Rex name on the tailnet. To bring over a change
 made in Rex, copy the key from `defaults read com.superlogical.rex` into
 `personal/darwin.nix`. Reopen Rex after a switch to see the settings.
 
+`darwin/raycast.nix` and `darwin/cleanshot.nix` install Raycast and CleanShot
+and set a few of their choices. Their shortcuts are not set here: on a new Mac,
+Raycast's first-run setup moves Spotlight off ⌘Space, and CleanShot's takes the
+macOS screenshot shortcuts. Only a Mac that imports these files gets the
+apps: `hosts/laptop.nix` does, and a private flake can add
+`dotfiles.darwinModules.raycast` and `dotfiles.darwinModules.cleanshot` to its
+modules. A switch on the Studio does not remove copies installed earlier.
+CleanShot's license key is not stored here: enter it in the app. Raycast's
+extensions, aliases and snippets live in its own database; move them with
+Settings > Advanced > Export and Import. Reopen both apps after a switch to see
+the settings.
+
 Xcode comes from the App Store. Each switch selects it, agrees to its license,
 lets it install its own components, and downloads the iOS simulator if none is
 installed.

@@ -54,6 +54,11 @@
     {
       # A private overlay flake builds its machines with these; see the README.
       lib = { inherit mkHome mkDarwin; };
+      # Not on every Mac: a host adds it to its modules.
+      darwinModules = {
+        raycast = ./darwin/raycast.nix;
+        cleanshot = ./darwin/cleanshot.nix;
+      };
 
       # One per Mac, named after the Mac (`scutil --get LocalHostName`), which is
       # how `darwin-rebuild switch --flake .` finds its own.
