@@ -1,5 +1,5 @@
-# Raycast takes ⌘Space from Spotlight, and CleanShot takes the screenshot
-# shortcuts from macOS. Reopen both apps after a switch to see changes.
+# Raycast, which takes ⌘Space from Spotlight, and CleanShot, which takes the
+# screenshot shortcuts from macOS. Reopen both apps after a switch to see changes.
 { lib, username, ... }:
 let
   # Entries in com.apple.symbolichotkeys, the shortcuts in System Settings >
@@ -32,6 +32,8 @@ let
   plist = value: lib.escapeShellArg (lib.generators.toPlist { escape = true; } value);
 in
 {
+  homebrew.casks = [ "cleanshot" "raycast" ];
+
   system.defaults.CustomUserPreferences = {
     "com.raycast.macos" = {
       raycastGlobalHotkey = "Command-49"; # ⌘Space

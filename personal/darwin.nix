@@ -6,8 +6,6 @@ let
   data = "${config.users.users.${username}.home}/.local/share";
 in
 {
-  imports = [ ./raycast-cleanshot.nix ];
-
   home-manager.users.${username}.imports = [ ./. ];
 
   # Installs Homebrew, or adopts the copy that is already there.
@@ -83,14 +81,12 @@ in
       "affinity"
       "chatgpt"
       "claude"
-      "cleanshot"
       "docker-desktop"
       "firefox"
       "google-chrome"
       "hammerspoon"
       "handy"
       "istat-menus"
-      "raycast"
       "rectangle"
       "rex-app"
       "slack"
