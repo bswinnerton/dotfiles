@@ -16,8 +16,9 @@ on Linux, home-manager runs on its own. The layout grew out of
 Install Nix with the [official installer](https://github.com/NixOS/nix-installer),
 which can also uninstall it, then clone this repository to `~/.dotfiles`.
 
-On macOS, where `flake.nix` has an entry named after each Mac (`studio`,
-`brooks-laptop`) and the switch picks the one matching the Mac's name:
+On macOS, where `flake.nix` has an entry named after each Mac
+(`Brookss-Mac-Studio`, `brooks-laptop`) and the switch picks the one matching
+the Mac's name:
 
 ```sh
 sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/.dotfiles
@@ -181,7 +182,7 @@ This builds the complete Linux home, including every pinned plugin. The macOS
 configuration can be evaluated anywhere, but only a Mac can build or apply it:
 
 ```sh
-nix eval --raw .#darwinConfigurations.studio.system.drvPath
+nix eval --raw .#darwinConfigurations.Brookss-Mac-Studio.system.drvPath
 ```
 
 ## Thanks
