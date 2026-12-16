@@ -15,7 +15,10 @@
       ShowExternalHardDrivesOnDesktop = true;
       ShowMountedServersOnDesktop = true;
       ShowRemovableMediaOnDesktop = true;
+      NewWindowTarget = "Home"; # New windows open to ~, not Recents
     };
+
+    dock.autohide = true;
 
     # Preferences nix-darwin has no named option for.
     CustomUserPreferences = {
