@@ -65,7 +65,7 @@ effect after a switch, and a program cannot write to its own managed file.
 ```
 flake.nix            inputs, and one entry per machine
 hosts/               what is true of one machine only
-darwin/              base, the Mac itself: Homebrew, macOS defaults, iStat Menus
+darwin/              base, the Mac itself: Homebrew, macOS defaults
 home/                base, everything under $HOME, one directory per topic
   packages.nix       command-line tools
   fish/ ghostty/ git/ neovim/ tmux/ bin/ darwin/
@@ -118,8 +118,9 @@ a machine adds on top:
 - **personal** (`personal/`): Neptune tooling (`drac-proxy`, `vnc-to-virsh`,
   `macgen`, the iDRAC userscript, Ansible, bgpq3), network tools, mosh, Go and
   Rust, fzf with its fish and Neovim setup, agent configuration, and on a Mac
-  the `rex` command for the Rex terminal and the personal apps, App Store apps,
-  and services in `personal/darwin.nix`.
+  the `rex` command for the Rex terminal, the personal apps, App Store apps,
+  and services in `personal/darwin.nix`, and iStat Menus in
+  `personal/istat-menus.nix`.
 
 `hosts/studio.nix` and `hosts/laptop.nix` import `personal/darwin.nix`, which
 also adds the home half of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that
@@ -136,12 +137,11 @@ each host file sets that Mac's Rex name on the tailnet. To bring over a change
 made in Rex, copy the key from `defaults read com.superlogical.rex` into
 `personal/darwin.nix`. Reopen Rex after a switch to see the settings.
 
-On every Mac, `darwin/istat-menus.nix` installs iStat Menus and sets its menu
-bar items, theme, and notification, network and sensor choices. Its license
-and device ID are left out, so they stay out of this repository. To keep a
-change made in the app, copy it from `defaults read
-com.bjango.istatmenus.menubar.7` into that file; the next switch otherwise puts
-the old value back.
+`personal/istat-menus.nix` installs iStat Menus and sets its menu bar items,
+theme, and notification, network and sensor choices. Its license and device ID
+are left out, so they stay out of this repository. To keep a change made in the
+app, copy it from `defaults read com.bjango.istatmenus.menubar.7` into that
+file; the next switch otherwise puts the old value back.
 
 `darwin/raycast.nix` and `darwin/cleanshot.nix` install Raycast and CleanShot
 and set a few of their choices. Their shortcuts are not set here: on a new Mac,

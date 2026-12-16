@@ -1,6 +1,6 @@
 { lib, pkgs, username, ... }:
 {
-  imports = [ ./homebrew.nix ./defaults.nix ./istat-menus.nix ];
+  imports = [ ./homebrew.nix ./defaults.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
