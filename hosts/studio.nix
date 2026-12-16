@@ -1,5 +1,5 @@
 # The Mac Studio. A host file holds only what is true of one machine.
-{ username, ... }:
+{ ... }:
 {
   imports = [ ../personal/darwin.nix ];
 
@@ -18,17 +18,6 @@
   # the unlock Tailscale is not up yet, so that SSH comes from the local network.
   services.openssh.enable = true;
 
-  # The Claude app serves Remote Control for the folders it lists, so it opens
-  # at login. It is the only Remote Control server here: no `claude
-  # remote-control` agent alongside it.
-  home-manager.users.${username}.launchd.agents.claude-desktop = {
-    enable = true;
-    config = {
-      Label = "com.brooks.claude-desktop";
-      ProgramArguments = [ "/usr/bin/open" "-g" "-a" "/Applications/Claude.app" ];
-      RunAtLoad = true;
-    };
-  };
 
   # Leave Homebrew packages that are not declared here alone. Set this to
   # "uninstall" to have every switch remove them, once nothing on the machine
