@@ -141,7 +141,8 @@ to ⌥Space. It turns off the macOS screenshot shortcuts and gives ⇧⌘3, ⇧�
 ⇧⌘5 to CleanShot, and sets CleanShot's other choices. Other shortcuts in System
 Settings are left alone. CleanShot's license key is not stored here: enter it
 in the app. Raycast's extensions, aliases and snippets live in its own database;
-move them with Settings > Advanced > Export and Import.
+move them with Settings > Advanced > Export and Import. Reopen both apps after a
+switch to see the settings.
 
 Xcode comes from the App Store. Each switch selects it, agrees to its license,
 lets it install its own components, and downloads the iOS simulator if none is

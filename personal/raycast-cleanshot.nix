@@ -67,11 +67,10 @@ in
           /usr/bin/sudo -u ${username} "$@"
       }
       asUser /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add \
-        ${lib.concatStringsSep " " (lib.mapAttrsToList (n: v: "${n} ${plist v}") symbolicHotKeys)}
-      ${lib.concatStringsSep "\n  " (lib.mapAttrsToList (n: v:
-        "asUser /usr/bin/defaults write pl.maketheweb.cleanshotx ${n} -data ${hex (builtins.toJSON v)}")
-        cleanShotShortcuts)}
-      asUser /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+        ${lib.concatStringsSep " " (lib.mapAttrsToList (n: v: "${n} ${plist v}") symbolicHotKeys)} &&
+      ${lib.concatStrings (lib.mapAttrsToList (n: v:
+        "asUser /usr/bin/defaults write pl.maketheweb.cleanshotx ${n} -data ${hex (builtins.toJSON v)} &&\n  ")
+        cleanShotShortcuts)}asUser /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
     ) || echo >&2 "warning: could not set the Raycast and CleanShot shortcuts"
   '';
 }
