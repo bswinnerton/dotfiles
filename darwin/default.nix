@@ -1,6 +1,6 @@
 { lib, pkgs, username, ... }:
 {
-  imports = [ ./homebrew.nix ./defaults.nix ./symbolic-hotkeys.nix ];
+  imports = [ ./homebrew.nix ./defaults.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
