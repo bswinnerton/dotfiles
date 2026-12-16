@@ -13,6 +13,11 @@
   power.restartAfterPowerFailure = true;
   networking.wakeOnLan.enable = true;
 
+  # Remote Login. Since macOS 26 it also unlocks FileVault after a restart:
+  # `ssh brooks@studio.local` with the login password finishes the boot. Before
+  # the unlock Tailscale is not up yet, so that SSH comes from the local network.
+  services.openssh.enable = true;
+
   # The Claude app serves Remote Control for the folders it lists, so it opens
   # at login. It is the only Remote Control server here: no `claude
   # remote-control` agent alongside it.
