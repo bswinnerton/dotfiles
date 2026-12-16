@@ -19,7 +19,15 @@
 
     # Preferences nix-darwin has no named option for.
     CustomUserPreferences = {
-      "com.knollsoft.Rectangle".curtainChangeSize = 2; # Padded window resizing
+      "com.knollsoft.Rectangle" = {
+        curtainChangeSize = 2; # Padded window resizing
+        alternateDefaultShortcuts = true;
+        hideMenubarIcon = true;
+        gapSize = 10.0;
+        subsequentExecutionMode = 1; # Repeating a half moves the window to the next display
+        windowSnapping = 2; # Dragging a window to a screen edge does not snap it
+        launchOnLogin = true; # Rectangle adds itself to login items when it starts
+      };
       "zed.Zed".ApplePressAndHoldEnabled = false;
       "zed.Zed-Preview".ApplePressAndHoldEnabled = false;
     };
