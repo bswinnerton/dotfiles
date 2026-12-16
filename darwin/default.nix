@@ -21,6 +21,15 @@
     '')
   ];
 
+  # The desktop picture on every display. It is set in the logged-in user's
+  # session, so a switch made while nobody is logged in leaves it as it was.
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    /bin/launchctl asuser "$(/usr/bin/id -u ${username})" \
+      /usr/bin/sudo -u ${username} ${pkgs.desktoppr}/bin/desktoppr \
+      ${../home/darwin/backgrounds/preben-nilsen-456842-unsplash.jpg} \
+      || echo >&2 "warning: could not set the desktop picture"
+  '';
+
   # nix-darwin only sets the login shell of an account it is told it may
   # manage, and it checks that the account has this number first. The first
   # account on a Mac is 501.
