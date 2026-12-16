@@ -118,8 +118,9 @@ a machine adds on top:
 - **personal** (`personal/`): Neptune tooling (`drac-proxy`, `vnc-to-virsh`,
   `macgen`, the iDRAC userscript, Ansible, bgpq3), network tools, mosh, Go and
   Rust, fzf with its fish and Neovim setup, agent configuration, and on a Mac
-  the `rex` command for the Rex terminal and the personal apps, App Store apps,
-  and services in `personal/darwin.nix`.
+  the `rex` command for the Rex terminal, the personal apps, App Store apps,
+  and services in `personal/darwin.nix`, and iStat Menus in
+  `personal/istat-menus.nix`.
 
 `hosts/studio.nix` and `hosts/laptop.nix` import `personal/darwin.nix`, which
 also adds the home half of the layer. The Linux homes in `flake.nix` list `./personal`. A machine that

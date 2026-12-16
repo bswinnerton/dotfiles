@@ -21,8 +21,8 @@
       Available.identifier = "default";
       Settings.default = {
         CPU.Menubar.Items = [
-          { source = 1; type = 4; subtype = 3; }
           { source = 2; type = 4; subtype = 3; }
+          { source = 1; type = 4; subtype = 3; }
         ];
         Memory.Menubar.Items = [
           { source = 3; type = 4; subtype = 3; }
