@@ -18,7 +18,6 @@
   # the unlock Tailscale is not up yet, so that SSH comes from the local network.
   services.openssh.enable = true;
 
-
   # Leave Homebrew packages that are not declared here alone. Set this to
   # "uninstall" to have every switch remove them, once nothing on the machine
   # still depends on a Homebrew copy.
