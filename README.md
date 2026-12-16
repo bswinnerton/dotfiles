@@ -128,6 +128,12 @@ accept connections from that machine only, with no password, and keep their
 data under `~/.local/share`. Tailscale is the app from Homebrew, except on the
 Studio, where `hosts/studio.nix` runs it as a Nix service started at boot.
 
+Rex keeps its settings in macOS preferences, not a file. `personal/darwin.nix`
+sets the ones chosen in its settings window, such as its themes and font, and
+each host file sets that Mac's Rex name on the tailnet. To bring over a change
+made in Rex, copy the key from `defaults read com.superlogical.rex` into
+`personal/darwin.nix`. Reopen Rex after a switch to see the settings.
+
 Xcode comes from the App Store. Each switch selects it, agrees to its license,
 lets it install its own components, and downloads the iOS simulator if none is
 installed.
