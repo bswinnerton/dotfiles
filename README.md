@@ -89,8 +89,8 @@ themselves, which are ordinary fish, Vim, and tmux files. Most are linked with
 - **macOS-only** files (Hammerspoon, the password prompt for GnuPG, desktop
   backgrounds in `~/Pictures/backgrounds`) live in
   `home/darwin` and do nothing on Linux. Each switch on a Mac sets the
-  desktop picture to `preben-nilsen-456842-unsplash.jpg`; `darwin/default.nix`
-  names it.
+  desktop picture to `preben-nilsen-456842-unsplash.jpg`, replacing one picked
+  in System Settings. To change it, name another file in `darwin/default.nix`.
 
 ## Packages and apps
 
