@@ -6,8 +6,6 @@ let
   data = "${config.users.users.${username}.home}/.local/share";
 in
 {
-  imports = [ ./istat-menus.nix ];
-
   home-manager.users.${username}.imports = [ ./. ];
 
   # Installs Homebrew, or adopts the copy that is already there.
