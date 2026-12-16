@@ -112,4 +112,23 @@ in
       "Xcode" = 497799835;
     };
   };
+
+  # Rex, the terminal, keeps its settings in macOS preferences rather than a
+  # file. These are the ones chosen in its settings window; it keeps the rest,
+  # such as window positions and saved hosts, for itself. Each Mac's host file
+  # sets its own name on the tailnet. Reopen Rex after a switch to see changes.
+  system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+    "Workspace.darkThemeID" = "ink-meridian";
+    "Workspace.lightThemeID" = "terracotta-noon";
+    "Workspace.terminalFontName" = "Geist Mono";
+    "Workspace.terminalFontPointSize" = 13;
+    "Workspace.sshAgentChoice" = "1password";
+    "Workspace.activityGrouping" = "priority";
+    "Workspace.appIconVisibility" = "dockOnly";
+    "Workspace.tabIconTintMode" = "off";
+    "rex.agents.names-sessions" = true;
+    "rex.client.remoteControl" = true;
+    "rex.server.tailnet-enabled" = true;
+    "rex.server.automatic-restart-enabled" = true;
+  };
 }
