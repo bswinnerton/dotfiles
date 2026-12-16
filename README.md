@@ -136,6 +136,12 @@ each host file sets that Mac's Rex name on the tailnet. To bring over a change
 made in Rex, copy the key from `defaults read com.superlogical.rex` into
 `personal/darwin.nix`. Reopen Rex after a switch to see the settings.
 
+`personal/istat-menus.nix` installs iStat Menus and sets its menu bar items,
+theme, and notification, network and sensor choices. Its license and device ID
+are left out, so they stay out of this repository. To keep a change made in the
+app, copy it from `defaults read com.bjango.istatmenus.menubar.7` into that
+file; the next switch otherwise puts the old value back.
+
 `darwin/raycast.nix` and `darwin/cleanshot.nix` install Raycast and CleanShot
 and set a few of their choices. Their shortcuts are not set here: on a new Mac,
 Raycast's first-run setup moves Spotlight off ⌘Space, and CleanShot's takes the

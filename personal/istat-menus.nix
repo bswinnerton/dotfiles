@@ -9,17 +9,23 @@
     Menubar = {
       Style = 1;
       Theme.Dark = "mono";
+      Global.ReducePadding = 1;
     };
     Notifications.Enabled = 0;
-    Network.Global.Bandwidth.Format = 1;
+    Network = {
+      Global.Bandwidth.Format = 1;
+      Menubar.Mode.Bandwidth.Font = { Name = "default"; Weight = "light"; };
+    };
     Sensors.Global.DetailLevel = 0;
     Profiles = {
       Available.identifier = "default";
       Settings.default = {
-        # Two CPU items in the menu bar; disks and sensors hidden.
         CPU.Menubar.Items = [
-          { source = 1; type = 1; }
-          { source = 1; type = 3; subtype = 1; }
+          { source = 1; type = 4; subtype = 3; }
+          { source = 2; type = 4; subtype = 3; }
+        ];
+        Memory.Menubar.Items = [
+          { source = 3; type = 4; subtype = 3; }
         ];
         Disks.Menubar.Enabled = 0;
         Sensors.Menubar.Enabled = 0;
