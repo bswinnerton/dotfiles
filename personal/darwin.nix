@@ -88,6 +88,7 @@ in
       "google-chrome"
       "hammerspoon"
       "handy"
+      "ollama-app"
       "rectangle"
       "rex-app"
       "slack"
