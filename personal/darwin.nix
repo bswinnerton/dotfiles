@@ -8,7 +8,13 @@ in
 {
   imports = [ ./istat-menus.nix ];
 
-  home-manager.users.${username}.imports = [ ./. ];
+  home-manager.users.${username} = {
+    imports = [ ./. ];
+
+    # The ollama command, with its server kept running as a launch agent so
+    # `ollama run` works from any terminal. It listens on this Mac only.
+    services.ollama.enable = true;
+  };
 
   # Installs Homebrew, or adopts the copy that is already there.
   nix-homebrew = {
