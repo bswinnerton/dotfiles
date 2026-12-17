@@ -13,7 +13,18 @@ in
 
     # The ollama command, with its server kept running as a launch agent so
     # `ollama run` works from any terminal. It listens on this Mac only.
-    services.ollama.enable = true;
+    services.ollama = {
+      enable = true;
+      # Keep a large-context model on the GPU. Flash attention enables an 8-bit
+      # KV cache, which roughly halves the memory the context needs, and one
+      # model at a time avoids overcommitting unified memory. Without these a
+      # 256K context spills onto the CPU and the machine swaps.
+      environmentVariables = {
+        OLLAMA_FLASH_ATTENTION = "1";
+        OLLAMA_KV_CACHE_TYPE = "q8_0";
+        OLLAMA_MAX_LOADED_MODELS = "1";
+      };
+    };
   };
 
   # Installs Homebrew, or adopts the copy that is already there.
