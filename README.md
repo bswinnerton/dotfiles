@@ -128,7 +128,9 @@ lists neither gets the base alone.
 
 On a personal Mac, PostgreSQL and Redis are Nix services. They start at login,
 accept connections from that machine only, with no password, and keep their
-data under `~/.local/share`. Tailscale is the app from Homebrew, except on the
+data under `~/.local/share`. The Ollama server runs the same way, on its
+default port 11434, so `ollama run` works without starting it first; models
+are kept in `~/.ollama`. Tailscale is the app from Homebrew, except on the
 Studio, where `hosts/studio.nix` runs it as a Nix service started at boot.
 
 Rex keeps its settings in macOS preferences, not a file. `personal/darwin.nix`
