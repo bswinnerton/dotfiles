@@ -4,7 +4,6 @@
   home.packages =
     with pkgs;
     [
-      fnm
       gh
       git
       gnupg
@@ -12,6 +11,7 @@
       herdr
       htop
       jq
+      nodejs
       ripgrep
       rsync
       wget
