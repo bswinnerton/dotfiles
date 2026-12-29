@@ -29,9 +29,6 @@ in
     mosh
     mtr
     nmap
-    # The Node for every shell and script. In interactive fish, a version picked
-    # with fnm comes before it.
-    nodejs
     oha
     overmind
     rustup
